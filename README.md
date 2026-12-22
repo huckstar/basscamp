@@ -1,0 +1,149 @@
+# Basscamp
+
+Basscamp 2.1 is an interactive browser course for four-string electric bass in **E1 A1 D2 G2** tuning. Each of 12 songs is a chapter. Across 84 daily lessons and 141 song sections, you can study a groove, hear the band, practice each pitched phrase and put the whole song together. All days are available immediately.
+
+## Start with one song
+
+1. Pick a song in **Song library** or start with Queen. Put on headphones if you plan to use a microphone.
+2. Select **Start lesson**. Read one concept, try the short bass exercise, then play **Hear example**. Each filled dot is an attack. On straight grooves say “1 e & a”. On a shuffle, place the offbeat on the last triplet subdivision.
+3. In **Tap it**, choose a tempo, wait for four clicks and tap the filled dots for two rounds. Use the pad or Space. Try for 70%, then answer **Quick check**. A wrong answer gives you another attempt.
+4. Follow the daily riff in **Listen**. Switch to the animated fretboard to see a fingering. Select the riff name to work on a smaller part. The riff guide includes a link to the song for comparison and an ear exercise on the opening riff.
+5. Choose **Practice**. Play on bass with a mic, or tap the highlighted virtual fret. Basscamp waits for the right pitch. To hear a target, click **Hear** or press Space.
+6. Choose **Play along**. Start with **Full mix** or **Bass up**, then try **No bass**. Pick a passage or let the whole daily selection run. Go to **Today’s phrases** to practice each pitched phrase in order. Resting measures remain in the music. The note-by-note exercise skips them.
+7. Use the day label under the song title to see the checklist. Days 1–6 cover the song in order. Day 7 asks you to recall a transition and play the complete arrangement. Advance at your own pace. A “day” can be spread over several sessions.
+
+**Optional challenge**. Play two rounds against the drums after four clicks. With mic input you get pitch and timing feedback. Without a mic, tap each attack on the pad or with Space. Open **Review each note** to listen to targets and isolate a difficult part. A clean slower take offers a faster retry.
+
+## Play the whole song with the band
+
+Open **Play along**, use the section menu over the waveform and choose **Full song**. Pick **No bass** to take over the bass part. **Listen** keeps short drills focused on bass and drums.
+
+The **Practice band** is a full-length instrumental teaching arrangement. Every chapter has rhythm guitar and a drum kit. Depending on the song, you’ll hear electric guitar leads, keys, sax, trumpet and strings. The riffs and solos are simplified teaching parts. For the original performance and vocals, use a recording you have permission to process.
+
+- Tap **Guitar** in the **Solo** row to hear both the chords and leads. Tap it again to return to the previous mix. Small meters react to the audio. A jump button appears if the instrument rests for a bar or more.
+- Open **Adjust levels** for individual volume and mute controls. **Band** adjusts all the instruments except bass. **Full mix** resets the instrumental balance. The metronome has its own switch.
+- Try **Play That Funky Music → Guitar break**, **Money → Sax solo**, **Good Times → Strings return** or **Come Together → Electric piano**. **Superstition** starts with four bars of drums. **Can’t Stop** opens with guitar and lets a lone guitar melody cue the vocal ending.
+- With an imported recording the band faders are hidden. The two audio sources are the recording’s bass and the remaining mix, so you won’t hear duplicate practice instruments.
+
+## Share a chapter
+
+The [public Basscamp app](https://basscamp.quicksage8192.chatgpt.site/) is available to anyone with the URL. Under the practice band’s transport, **Copy song link** copies a link that opens the complete instrumental arrangement, ready for the recipient to press Play. If the browser blocks clipboard access, select and copy the displayed link. Only the built-in song ID goes in a chapter link. Your files, scores, mic settings, and bookmarks stay on your device. Each site address and browser profile keeps its own progress.
+
+## Play with a recording
+
+To use a recording you are authorized to edit, open **Play along → Add recording**. If you have a file stored for this song, the same button also opens your recordings.
+
+- **Try a demo mix** runs the separation model on the original 16-bar Basscamp track *Pocket Change*. This option is available in One recording when the chapter has no imported file. Demo mode is extra practice. Choose **Return to…** or the source name to resume the chapter.
+- **One recording** accepts local unprotected audio your browser can decode. Pick a file, then **Separate bass**. The app keeps the original waveform, estimates the bass with a local neural model and computes the backing as the difference. With a mixed recording, expect some residual bass, lost kick energy or bleed in the solo. The amount varies by recording. **Full mix** recombines the two signals.
+- **Two stems** uses a backing track that already excludes bass and the corresponding isolated bass. The files must share a start time, be closely matched in duration and have any count-in in common. Choose the backing first. Muting the separate bass then gives you just the supplied backing. There is no neural separation in this mode.
+- **Supported audio** includes many MP3, WAV, FLAC and M4A files, depending on browser and codec. The app accepts 1 second to 12 minutes and up to 220 MiB per file. Long stereo files use substantial memory. Use a current desktop browser for a long recording. A local audio file is required for import. Streaming links are for listening only.
+- **Privacy**. Decoding, separation, pitch suggestions and playback all run on the device. The hosted build loads the model from the same site on first use. The standalone HTML embeds it. Your files are never sent to the server. By default the tab holds the last two imports in memory. Choose **Save recording and bass on this device** only if you want it to survive a reload. Open the saved audio from **Recordings**. Remove it with the trash button and confirm. The original file on disk stays untouched.
+
+In the U.S., noncommercial purpose is one factor in [fair use](https://www.copyright.gov/fair-use/). It does not grant blanket permission. The [composition and sound recording](https://www.copyright.gov/register/pa-sr.html) have separate rights. Local laws and licenses vary. Use recordings or stems you have the right to process. Check rights before sharing music, adaptations or the course.
+
+## Work on a difficult passage
+
+- Switch **Full mix → Bass up → Bass solo → No bass** while the music continues. The sliders control bass, band and overall volume independently. Press the timer for four lead-in clicks or the metronome for a regular pulse.
+- Choose a section from the menu above the waveform or the song map. Set the speed from 0.5× to 1.25×. Playback preserves pitch. For a short repeat, choose **A–B**, move the playhead and set A and B or enter seconds. The end must be at least half a second after the start. In Play along, Space plays or pauses. Left and right jump five seconds.
+- Section times start as estimates scaled to the duration of your release. Choose **Edit section times**. Listen for the first beat of a section. Mark its start with the button, adjust by tenths, or enter seconds. Press **M** during playback to mark changes in sequence. **Adjust later times proportionally** keeps earlier cues in place and spreads later cues over the remaining time. Save after editing. The end of the file stays fixed. The click follows this estimated grid, so a live tempo can still drift.
+- **Clip mode** gives short files an independent 4/4 grid. Enter the tempo in BPM. Switch between a clip and the song map if the automatic choice is wrong. The included demo uses 110 BPM. A–B loops and short clips are for review.
+- The moving tab on your own file comes from detected pitches in the bass sound. Attacks, rests, octave and fingering are estimates. The same pitch can occur on several strings. **Practice these notes** creates a rounded exercise on the sixteenth grid. Very low or high pitches may shift one octave to fit the first 12 frets. Check against **Bass solo** before memorizing a passage.
+- With the mic enabled, a play-along pass compares attacks to the visible part since the most recent start or tempo change. It shows matches and a suggested phrase to review. Feedback on imported audio depends on the automatic transcription. Choose **Challenge** for a graded take of the daily study.
+
+## Read the player
+
+- The tab runs from left to right. The thinnest string G is at the top and the thickest E at the bottom. A number shows a fret, with 0 for an open string. Colored trails show longer notes. The red line is the playhead.
+- Count the beats aloud. Each “&” is an offbeat. The tighter patterns give a full “1 e & a” per beat. On _Money_, the offbeats swing and the count goes to seven.
+- The riff speed control covers 40% to 125% without changing pitch. Listen and Challenge keep separate speeds. Loop repeats the selected passage. The metronome and mixer let you balance bass, drums and click. Change to pitch names in **Sound & tab**.
+- In Listen, Space starts or pauses and the arrow keys step through notes. Escape stops the current playback or closes an open panel. In Practice, the speaker button plays the target. Challenge mutes the reference bass so you carry the line.
+- The three required steps are the quick check (5 XP), practice (10 XP) and a play-along pass (10 XP). To earn play-along credit, start at the beginning of today’s passage or cover its named sections one by one. Day 7 requires a complete full-song pass. This credit records participation. It does not certify accuracy.
+- Add 5 XP for a successful rhythm drill, 5 for a full listen and 15 for passing a daily challenge. An opening-riff ear check adds 5 XP per song. Each activity earns XP once per lesson per local date. A manually selected excerpt will never replace a personal challenge best.
+- A challenge passes at 70%. Perfect hits count in full, close hits earn 78% credit and extra attacks reduce the score. The timing window scales with tempo. The profile stores separate high scores and tempos for tap and microphone input.
+- Choose your daily XP goal from the star card. The avatar opens personal bests and reduced-motion settings. Use the bookmark in **Song library** to save songs.
+
+## Mic setup and privacy
+
+- A current browser in a secure context is needed for microphone access. Use HTTPS or localhost. If an embedded preview blocks permission, open the lesson link in its own browser tab. Choose **Enable microphone** and grant the browser permission. The input selector appears when the browser lists devices.
+- Use headphones to keep the backing track out of the mic. Mute unused strings and pluck one note at a time. Increase sensitivity for a weak signal or decrease it if ambient noise triggers notes.
+- If your hits consistently score late or early, select **Check input delay**. After four lower clicks, play six short open E notes with the higher clicks. At least four consistent attacks are needed. Review the suggested offset before applying it. This estimate includes both hardware lag and your own playing. You can also adjust it manually.
+- The detector estimates one pitch at a time. Challenge assesses attack pitch and timing. It cannot distinguish two fingerings of the same pitch, grade muting or tell whether you used a hammer-on, slap or pick. The ear drills and song guides help with those details. Chords, distortion, room reflections and speaker bleed can affect accuracy.
+- Mic audio stays in memory on this device. Basscamp never plays the mic through speakers, saves mic audio or uploads it. Switching away from the tab releases the mic. Select **Mic on → Turn off** to disconnect explicitly.
+- The app stores progress, bookmarks, input delay and preferences in this browser under `basscamp-progress-v1`. Browser profiles and site addresses each have their own save. Storage may be temporary in private browsing or when local storage is blocked.
+- Saved imports use the browser’s IndexedDB database `basscamp-recordings-v1`. The source audio and tiny practice checkpoints are stored separately. Only the optional external links to recordings or credits open other sites.
+
+## Course
+
+| Chapter | Song                                  | Main skill                                 |
+| ------ | ------------------------------------- | ------------------------------------------ |
+| 01     | Queen · Another One Bites the Dust    | Short notes and precise rests              |
+| 02     | The White Stripes · Seven Nation Army | Sustains and string crossings              |
+| 03     | The Beatles · Come Together           | Sliding into a target pitch                |
+| 04     | Chic · Good Times                     | Sixteenth-note pickup and octave climb     |
+| 05     | Wild Cherry · Play That Funky Music   | Hammer-ons                                 |
+| 06     | Pink Floyd · Money                    | Swing and grouping 7/4                     |
+| 07     | Cream · Sunshine of Your Love         | Chromatic movement and offbeats            |
+| 08     | James Brown · I Got You (I Feel Good) | Dominant seventh chord tones               |
+| 09     | Stevie Wonder · Superstition          | Sixteenths and accents                     |
+| 10     | Red Hot Chili Peppers · Can’t Stop    | Thumb strokes and pops                     |
+| 11     | Jaco Pastorius · Come On, Come Over   | Legato and repeated attacks                |
+| 12     | Muse · Hysteria                       | Continuous sixteenths and position changes |
+
+The full-length guides are practice arrangements. Their bars, song forms, tempos, rhythms, ornaments and fingerings are simplified and can differ from a particular record or live performance. _Seven Nation Army_ adapts the guitar hook. _Superstition_ adapts the clavinet riff in E, one semitone above the recording. The guide for each study links to the recorded song for listening practice.
+
+## Run from source
+
+Use Node.js 24 and npm. No API keys, account, database or server-side audio processing are required.
+
+```sh
+npm ci
+npm run dev
+```
+
+Visit the local address printed by Vite, normally `http://localhost:5173/`. For a production build and local server, use the commands below.
+
+```sh
+npm run build
+npm start
+```
+
+Visit `http://localhost:3000/`. The server reads only the production directory and honors the `PORT` environment variable. You can also host `dist/` on a static HTTPS server.
+
+Use `npm run build:site` to create only the hosted files. For an independent deployment, set `VITE_BASSCAMP_URL` to the new site’s absolute URL before building. This updates the Copy song link button.
+
+**Single-file version** — The build creates `dist/Basscamp.html` with the app, bass and band samples, demo mix, separation model, fonts, artwork and credits embedded. Save it and open it in a modern browser for offline practice. Some browsers restrict mic access or progress storage for local files. In that case use the HTTPS preview or localhost.
+
+## Verification
+
+The tests use FFmpeg on PATH to decode the included bass samples. The browser checks use Python 3.10+ and Playwright with Chromium. Install the browser tools once in your preferred Python environment.
+
+```sh
+python3 -m pip install playwright
+python3 -m playwright install chromium
+npm test
+```
+
+With the production server running, execute the browser tests in a second terminal.
+
+```sh
+python3 test/browser_checks.py
+python3 test/capture_check.py
+python3 test/chapter_checks.py
+python3 test/chapter_checks.py full
+```
+
+`BASSCAMP_URL` overrides the browser test address. The integration checks exercise lesson selection, all 12 fretboard exercises, timing and scoring, input calibration, ear training, persistence, denied mic permission, tuning and offline audio. The capture check feeds a temporary WAV file to Chromium’s simulated microphone to verify the MediaDevices path. The chapter suite tests a daily session, phrase navigation, offline neural separation, mixer output using known test tones, timing edits, saving, deletion and simulated mic feedback. The separate full check takes about three minutes and follows all 14 sections of the Queen practice arrangement. None of these tests needs a physical microphone. Test the particular interface and room you plan to use before relying on timing scores.
+
+## Code map
+
+- `src/music/course.ts` holds the song data, strings, durations and coaching. One tick is a sixteenth note. The start position, fret and sounding length define a note. Rests are gaps between events.
+- `src/chapters/arrangements.ts` contains each chapter and daily assignment. `score.ts` builds playable bars and excerpts, `topics.ts` supplies concepts and checks, and `timeline.ts` maps the score to recording time.
+- `src/audio/` handles the rolling band scheduler, stereo waveform-similarity overlap-add playback, live pitch review, file import and worker-based source separation. See [the model build notes](scripts/model/README.md) for the optional conversion pipeline.
+- `src/audio/bandChart.ts` and `drumChart.ts` supply the section-specific voicings, lead lines, rhythms, fills and rests. `instruments.ts` schedules local samples and synthesized keyboard voices. The electric bass and the other instrument buses stay separate up to the final mix.
+- `src/music/engine.ts` schedules sampled bass, synthesized drill drums and clicks on the Web Audio clock. `src/music/ear.ts` creates controlled listening contrasts.
+- `src/music/mic.ts`, `pitch.ts` and `alignment.ts` handle device selection, pitch and attack tracking, and the optional offset estimate.
+- `src/music/judge.ts` matches playing to targets. `src/useStudio.ts` controls transport, note progression, loops and lesson transitions. `src/progress.ts` handles daily credit and best scores.
+- `src/components/` contains the screens and original SVG illustrations. `scripts/standalone.mjs` packages the offline edition.
+
+## Credits
+
+Bass, guitar, piano, violin, trumpet and sax use edited Tone.js Instruments samples from Karoryfer and Versilian Studios (CC BY 3.0). The acoustic drum samples are from the Big Rusty Drums kit by Karoryfer via Audizer (CC0 1.0). *Pocket Change* is an original study composed and sequenced for Basscamp. The bass estimator uses a quantized [Open-Unmix UMX-HQ](https://github.com/sigsep/open-unmix-pytorch) network by Inria (MIT). Figtree and DM Sans are self-hosted. Sample attribution, processing notes, font licenses and software notices are in [public/credits.txt](public/credits.txt) and included in the build. The songs belong to their writers and rights holders. No artist recordings or album covers are bundled.

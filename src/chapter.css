@@ -1,0 +1,974 @@
+/* The chapter header and the current lesson share a single cover. */
+.chapter-hero {
+  overflow: hidden;
+  container-type: inline-size;
+}
+.day-strip,
+.day-overview,
+.day-copy small,
+.day-start,
+.excerpt-info,
+.excerpt-info button,
+.day-picker,
+.plan-title,
+.steps-list button,
+.plan-bonus,
+.plan-bonus button,
+.lesson-stages,
+.lesson-stages button,
+.rhythm-title,
+.rhythm-title b,
+.rhythm-title label,
+.rhythm-foot,
+.demo-button,
+.tap-score,
+.lesson-answers button {
+  display: flex;
+  align-items: center;
+}
+.day-strip {
+  border-top: var(--border);
+  padding: 14px 3.65cqw;
+  gap: 16px;
+  justify-content: space-between;
+}
+.day-overview {
+  gap: 15px;
+  text-align: left;
+  min-width: 0;
+  border-radius: 10px;
+}
+.day-overview:hover .day-copy strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.day-wheel {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+.day-wheel svg:first-child {
+  width: 100%;
+  position: absolute;
+  inset: 0;
+}
+.day-wheel .lucide {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2.25;
+}
+.day-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.day-copy small {
+  gap: 5px;
+  color: #625d57;
+  font-weight: 750;
+  font-size: 13px;
+  line-height: 1.12;
+}
+.day-copy strong {
+  font: 820 21px/1.1 var(--display);
+  letter-spacing: -0.65px;
+}
+.day-start {
+  gap: 10px;
+  font-size: 15px;
+  letter-spacing: -0.22px;
+  font-weight: 770;
+  justify-content: center;
+  min-height: 42px;
+  flex: none;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 22px;
+  padding: 4px 18px;
+  transition: transform 0.15s;
+}
+.day-start svg {
+  stroke-width: 2.6;
+}
+.day-start:hover {
+  transform: translateY(-1px);
+  background: #393237;
+}
+.day-start:active {
+  transform: translateY(1px);
+}
+.day-art {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 47px;
+  height: 47px;
+  border: 1.6px solid var(--ink);
+  border-radius: 11px;
+  overflow: hidden;
+  position: relative;
+}
+.day-art:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#1f172f55 0.8px, transparent 1.2px) 0 0/4px 4px;
+  mask-image: linear-gradient(50deg, black, transparent 47%, transparent 72%, black);
+}
+.day-art svg {
+  width: 94%;
+  height: 94%;
+  transform: rotate(-2deg);
+  transition: transform 0.17s;
+}
+.lesson-row:hover .day-art svg {
+  transform: rotate(6deg) scale(1.08);
+}
+.chapter-path .lesson-row {
+  padding-block: 10px;
+  min-height: 74px;
+}
+.chapter-path .lesson-row .lesson-label strong {
+  font-size: 16.5px;
+}
+.chapter-path .lesson-label span {
+  font-weight: 560;
+}
+.player {
+  scroll-margin-top: 14px;
+}
+.mode-row .mode {
+  min-width: 0;
+  white-space: nowrap;
+}
+.rack > .pop-anchor {
+  min-width: 0;
+}
+.part-select {
+  max-width: calc(100% + 14px);
+  white-space: nowrap;
+}
+.part-select span,
+.excerpt-info b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rack > .help,
+.rack > .mic-button,
+.rack > .board-toggle {
+  flex: none;
+}
+.excerpt-info {
+  margin: -3px 0 14px;
+  background: var(--lilac-soft);
+  border-radius: 12px;
+  gap: 10px;
+  padding: 9px 12px;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.excerpt-info button {
+  gap: 5px;
+  font-weight: 700;
+  flex: none;
+}
+.excerpt-info button:hover {
+  text-decoration: underline;
+}
+@container (max-width:720px) {
+  .mode-row .mode {
+    font-size: 15px;
+    gap: 7px;
+  }
+  .mode-row .mode > svg {
+    width: 18px;
+  }
+}
+@container (max-width:604px) {
+  .mode-row .mode {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .mode-row .mode:has(.stage-check) > svg {
+    display: none;
+  }
+  .mode-row .mode .stage-check {
+    order: -1;
+  }
+  .day-copy strong {
+    font-size: 19px;
+  }
+  .day-strip {
+    padding-block: 12px;
+    gap: 9px;
+  }
+  .day-start {
+    font-size: 14px;
+    gap: 6px;
+    padding-inline: 14px;
+    min-height: 39px;
+  }
+  .day-overview {
+    gap: 10px;
+  }
+  .day-wheel {
+    width: 38px;
+    height: 38px;
+  }
+  .day-wheel .lucide {
+    width: 18px;
+    height: 18px;
+  }
+}
+@container (max-width:488px) {
+  .mode-row .mode {
+    flex-direction: column;
+    font-size: clamp(12px, 3.45cqw, 14.5px);
+    gap: 4px;
+    line-height: 1.08;
+    min-height: 58px;
+  }
+  .mode-row .mode > svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+  .day-copy strong {
+    font-size: clamp(15.5px, 4.55cqw, 18px);
+    letter-spacing: -0.4px;
+  }
+  .day-copy small {
+    font-size: 12px;
+    gap: 2px;
+  }
+  .day-wheel {
+    display: none;
+  }
+  .day-strip {
+    padding: 13px 4cqw;
+    gap: 8px;
+  }
+  .day-start {
+    font-size: 13px;
+    min-height: 37px;
+    padding-inline: 12px;
+  }
+  .day-start svg {
+    width: 15px;
+  }
+  .excerpt-info {
+    font-size: 13px;
+  }
+}
+@container (max-width:335px) {
+  .day-start {
+    font-size: 12.5px;
+    padding-inline: 10px;
+    gap: 4px;
+  }
+  .day-start svg {
+    display: none;
+  }
+  .day-copy small {
+    font-size: 11.5px;
+  }
+  .day-copy strong {
+    font-size: 15px;
+  }
+  .mode-row .mode {
+    font-size: 11.7px;
+    letter-spacing: -0.38px;
+    min-height: 54px;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1210px) {
+  .day-art {
+    width: 41px;
+    height: 41px;
+  }
+  .chapter-path .lesson-row .lesson-label strong {
+    font-size: 15.5px;
+  }
+}
+@media (min-width: 1001px) and (max-height: 948px) {
+  .chapter-path .lesson-row {
+    padding-block: 8px;
+    min-height: 70px;
+  }
+  .hero-info {
+    min-height: clamp(213px, 27vh, 254px);
+    padding-block: 18px;
+  }
+  .hero h1,
+  .hero h1.long {
+    font-size: clamp(40px, min(7.1cqw, 6.6vh), 62px);
+    margin: 14px 0 17px;
+  }
+  .day-strip {
+    padding-block: 12px;
+  }
+}
+@media (min-width: 1001px) and (max-height: 840px) {
+  .chapter-path .lesson-row {
+    min-height: 63px;
+    padding-block: 6px;
+  }
+  .day-art {
+    width: 43px;
+    height: 43px;
+  }
+  .hero-info {
+    min-height: clamp(185px, 25.3vh, 214px);
+    padding-block: 14px;
+  }
+  .hero h1,
+  .hero h1.long {
+    font-size: clamp(38px, min(6.7cqw, 6.16vh), 52px);
+    margin: 11px 0 13px;
+  }
+  .day-strip {
+    padding-block: 10px;
+  }
+  .day-start {
+    min-height: 39px;
+  }
+  .day-copy strong {
+    font-size: 19px;
+  }
+  .day-wheel {
+    width: 39px;
+    height: 39px;
+  }
+  .day-wheel .lucide {
+    width: 18px;
+  }
+  .dashboard {
+    padding-block: 18px 23px;
+  }
+  .chapter-path .lesson-row .lesson-label strong {
+    font-size: 15.5px;
+  }
+}
+@media (min-width: 1001px) and (max-height: 770px) {
+  .header-wrap {
+    height: 62px;
+  }
+  .dashboard {
+    padding-top: 16px;
+  }
+  .hero-info {
+    min-height: 180px;
+    padding-block: 12px;
+  }
+  .hero h1,
+  .hero h1.long {
+    font-size: clamp(38px, min(6.45cqw, 6.15vh), 46px);
+    margin: 10px 0 12px;
+  }
+  .chapter-path .lesson-row {
+    min-height: 59px;
+    padding-block: 5px;
+  }
+  .chapter-path .path-title {
+    margin-bottom: 9px;
+  }
+  .chapter-path {
+    padding-block: 14px;
+  }
+  .day-strip {
+    padding-block: 9px;
+  }
+  .day-art {
+    width: 41px;
+    height: 41px;
+  }
+  .day-start {
+    min-height: 37px;
+  }
+}
+@media (max-width: 700px) {
+  .chapter-path .lesson-row {
+    padding-block: 8px;
+    min-height: 64px;
+  }
+  .chapter-path .lesson-label span {
+    font-size: 13px;
+  }
+  .chapter-path .lesson-row .lesson-label strong {
+    font-size: 15.5px;
+  }
+  .day-art {
+    width: 42px;
+    height: 42px;
+  }
+}
+@media (max-width: 370px) {
+  .day-art {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+  .chapter-path .lesson-label span {
+    font-size: 12px;
+  }
+  .chapter-path .lesson-row .lesson-label strong {
+    font-size: 14px;
+  }
+}
+
+/* Day overview */
+.day-plan.dialog,
+.daily-lesson.dialog {
+  width: min(calc(100% - 28px), 536px);
+}
+.day-picker {
+  gap: 7px;
+  margin-bottom: 13px;
+}
+.day-picker button {
+  flex: 1 0 0;
+  min-height: 41px;
+  font-weight: 790;
+  border-radius: 12px;
+  background: #eeece6;
+  border: 2px solid transparent;
+}
+.day-picker button.done {
+  background: #bff2cf;
+}
+.day-picker button:hover {
+  background: #e6dcfe;
+}
+.day-picker button[aria-pressed='true'] {
+  background: var(--yellow);
+  border-color: var(--ink);
+}
+.plan-title {
+  gap: 10px;
+  margin: 19px 0 9px;
+}
+.plan-title .day-art {
+  width: 37px;
+  height: 37px;
+  border-radius: 10px;
+}
+.dialog .plan-title h3 {
+  margin: 0;
+  font-size: 21px;
+}
+.plan-title > b {
+  margin-left: auto;
+  font-size: 14px;
+  background: #efede7;
+  padding: 4px 10px;
+  border-radius: 18px;
+}
+.steps-list button {
+  width: 100%;
+  gap: 11px;
+  text-align: left;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.steps-list button:hover b,
+.plan-bonus button:hover {
+  text-decoration: underline;
+}
+.steps-list button span:nth-child(2) {
+  min-width: 0;
+  flex: 1;
+}
+.steps-list small {
+  display: block;
+  color: #655f5c;
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.step-symbol {
+  width: 37px;
+  height: 37px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--lilac-soft);
+}
+.step-symbol.done {
+  background: var(--mint);
+}
+.step-symbol svg {
+  width: 20px;
+}
+.steps-list strong {
+  font-size: 13px;
+}
+.plan-bonus {
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.plan-bonus button {
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: #f2efe8;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 720;
+}
+.dialog .section-title {
+  margin-top: 18px;
+}
+
+/* One example, the same rhythm as a playable exercise, then recall. */
+.lesson-stages {
+  border-radius: 14px;
+  padding: 4px;
+  background: #efede7;
+  margin: 0 0 20px;
+  gap: 4px;
+}
+.lesson-stages button {
+  flex: 1;
+  padding: 8px 4px;
+  justify-content: center;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 760;
+  gap: 7px;
+  white-space: nowrap;
+}
+.lesson-stages button:hover {
+  background: #e3dfd3;
+}
+.lesson-stages button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.lesson-stages b {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  background: #fffefa;
+  color: var(--ink);
+  font-size: 12px;
+  border-radius: 50%;
+}
+.lesson-stages [aria-pressed='true'] b {
+  background: var(--yellow);
+}
+.dialog .explanation {
+  font-size: 16px;
+  color: #383334;
+  line-height: 1.5;
+}
+.application {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fff4c8;
+  margin-top: 15px;
+}
+.application h3 {
+  font-size: 17px;
+}
+.application p {
+  font-size: 14px;
+  color: #453e34;
+}
+.rhythm-example {
+  margin: 18px 0 12px;
+}
+.rhythm-title,
+.rhythm-foot {
+  gap: 8px;
+  justify-content: space-between;
+}
+.rhythm-title b {
+  gap: 8px;
+  font-size: 15px;
+  letter-spacing: -0.2px;
+}
+.rhythm-title label {
+  font-weight: 700;
+  gap: 5px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.rhythm-title select {
+  padding: 0 4px;
+  height: 33px;
+  background: #f2efe8;
+  border-radius: 9px;
+  font-size: 14px;
+  width: auto;
+  font-weight: 740;
+}
+.rhythm-foot {
+  font-size: 14px;
+  font-weight: 640;
+  color: #605b57;
+}
+.demo-button {
+  gap: 7px;
+  font-size: 13.5px;
+  padding: 7px 11px;
+  background: var(--lilac-soft);
+  color: var(--ink);
+  font-weight: 740;
+  border-radius: 10px;
+}
+.demo-button:hover {
+  background: #ddcdff;
+}
+.beat-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--meter), minmax(0, 1fr));
+  margin: 10px 0 8px;
+  gap: 5px;
+  container-type: inline-size;
+}
+.one-beat {
+  display: flex;
+  justify-content: space-around;
+  flex: 1 1 0;
+  border-radius: 10px;
+  background: #f2f0ea;
+  padding: 11px 3px;
+}
+.one-beat.now {
+  background: #ffedaa;
+}
+.one-beat > span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  flex-direction: column;
+  gap: 7px;
+}
+.one-beat b {
+  font: 650 clamp(12px, 3.3cqw, 15px)/1 var(--display);
+  color: #69625e;
+}
+.one-beat > span:first-child b {
+  color: var(--ink);
+  font-weight: 880;
+}
+.one-beat > span.sounding b {
+  color: var(--ink);
+}
+.one-beat i {
+  width: min(4.65cqw, 22px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.one-beat span:not(.attack) i:after {
+  content: '';
+  width: 38%;
+  height: 38%;
+  border: 1.4px solid #9e9890;
+  border-radius: 50%;
+}
+.one-beat .sounding:not(.attack) i:after {
+  border-color: var(--ink);
+  background: #ff8453;
+}
+.one-beat .attack i {
+  background: var(--lilac);
+  border: 1.7px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: 0 1px var(--ink);
+  transition: transform 0.07s;
+}
+.one-beat .attack.sounding i {
+  transform: scale(1.14);
+  background: var(--coral);
+}
+.one-beat .attack.perfect i,
+.one-beat .attack.good i {
+  background: var(--mint);
+}
+.one-beat .attack.miss i {
+  background: #ffb3a1;
+}
+.one-beat i svg {
+  width: 86%;
+  height: 86%;
+  stroke-width: 3.2;
+}
+.swung .one-beat b {
+  font-size: 12px;
+  letter-spacing: -0.25px;
+}
+.swung .one-beat i {
+  width: min(3.65cqw, 19px);
+}
+.tap-score {
+  margin: 17px 0 10px;
+  justify-content: space-between;
+  font-size: 14px;
+}
+.tap-score button {
+  font-weight: 760;
+  text-decoration: underline;
+  min-height: 31px;
+}
+.daily-lesson .tap-pad {
+  width: 100%;
+  height: 73px;
+  touch-action: none;
+}
+.tap-result,
+.quiz-feedback {
+  padding: 16px;
+  border-radius: 14px;
+  background: #fff0e8;
+  margin-top: 16px;
+}
+.tap-result.passed,
+.quiz-feedback.right {
+  background: #d3f5df;
+}
+.tap-result {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 6px 13px;
+  font-size: 15px;
+}
+.tap-result strong {
+  font-size: 19px;
+  letter-spacing: -0.3px;
+}
+.tap-result small {
+  grid-column: 1/-1;
+  font-size: 13px;
+}
+.daily-q {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 20px 0 16px;
+}
+.daily-q > svg {
+  fill: var(--yellow);
+}
+.dialog .daily-q h3 {
+  font-size: 21px;
+  line-height: 1.26;
+}
+.lesson-answers {
+  display: grid;
+  gap: 10px;
+}
+.lesson-answers button {
+  gap: 12px;
+  text-align: left;
+  background: var(--paper);
+  border: 1.6px solid #bcb7af;
+  min-height: 57px;
+  padding: 11px 14px;
+  font-size: 15px;
+  font-weight: 650;
+  border-radius: 14px;
+}
+.lesson-answers button:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+.lesson-answers button b {
+  width: 29px;
+  height: 29px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #efede6;
+  font-size: 14px;
+}
+.lesson-answers button > svg {
+  margin-left: auto;
+}
+.lesson-answers .correct {
+  background: #d2f3e1;
+  border-color: #328865;
+}
+.lesson-answers .correct b {
+  background: var(--mint);
+}
+.lesson-answers .incorrect {
+  background: #fff0e8;
+  border-color: #dc6e52;
+}
+.lesson-answers .incorrect b {
+  background: #ffab99;
+}
+.quiz-feedback strong {
+  display: block;
+  margin-bottom: 5px;
+}
+.daily-lesson .actions .solid-button {
+  flex: 1.35;
+}
+@media (max-width: 535px) {
+  .daily-lesson.dialog,
+  .day-plan.dialog {
+    --p: 18px;
+    width: calc(100% - 24px);
+  }
+  .lesson-stages {
+    gap: 2px;
+    margin-bottom: 16px;
+  }
+  .lesson-stages button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .lesson-stages b {
+    width: 18px;
+    height: 18px;
+    font-size: 11px;
+  }
+  .lesson-stages button:last-child {
+    flex: 1.23;
+  }
+  .dialog .explanation {
+    font-size: 15px;
+  }
+  .daily-q {
+    margin: 18px 0 11px;
+  }
+  .dialog .daily-q h3 {
+    font-size: 18px;
+  }
+  .rhythm-title b,
+  .rhythm-title label,
+  .rhythm-title select,
+  .rhythm-foot,
+  .demo-button {
+    font-size: 13px;
+  }
+  .rhythm-title b {
+    gap: 5px;
+  }
+  .rhythm-title label {
+    gap: 3px;
+  }
+  .beat-grid {
+    gap: 4px;
+  }
+  .one-beat {
+    padding: 10px 1px;
+  }
+  .one-beat .attack i {
+    border-width: 1.5px;
+  }
+  .day-picker {
+    gap: 4px;
+  }
+  .day-picker button {
+    min-height: 37px;
+    border-radius: 10px;
+  }
+  .day-plan .steps-list button {
+    gap: 7px;
+  }
+  .day-plan .steps-list button > span:nth-child(2) b {
+    font-size: 15px;
+  }
+  .day-plan .steps-list button small {
+    font-size: 12.5px;
+  }
+  .daily-lesson .actions {
+    gap: 9px;
+  }
+  .daily-lesson .actions button {
+    font-size: 14px;
+    padding-inline: 8px;
+    gap: 5px;
+  }
+  .daily-lesson .actions button.solid-button > svg:first-child {
+    display: none;
+  }
+  .beat-grid.swung {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .swung .one-beat i {
+    width: 5.6cqw;
+  }
+}
+@media (max-width: 385px) {
+  .beat-grid {
+    gap: 3px;
+  }
+  .lesson-stages button {
+    font-size: 12.5px;
+    gap: 4px;
+  }
+  .rhythm-title b svg {
+    display: none;
+  }
+  .daily-lesson.dialog,
+  .day-plan.dialog {
+    --p: 15px;
+  }
+  .daily-lesson .actions button {
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  .steps-list button > svg {
+    display: none;
+  }
+  .one-beat b {
+    font-size: 11.5px;
+  }
+  .day-picker button {
+    min-height: 35px;
+  }
+}
+.dialog .dialog-head .close {
+  margin-right: 0;
+}
+.step-dots {
+  min-width: 0;
+}
+.step-dots i {
+  min-width: 0;
+}
+.step-dots:has(i:nth-child(18)) {
+  gap: 2px;
+}
+.form-route {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0 16px;
+}
+.form-route span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 9px;
+  background: var(--lilac-soft);
+  font-size: 12.5px;
+  font-weight: 690;
+  padding: 5px 8px 5px 5px;
+}
+.form-route b {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  aspect-ratio: 1;
+  background: var(--paper);
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+}
