@@ -1,5 +1,7 @@
 # Basscamp
 
+[Play Basscamp](https://huckstar.github.io/basscamp/) · [Try a full song](https://huckstar.github.io/basscamp/?play=funky) · [Deployment status](https://github.com/huckstar/basscamp/actions/workflows/pages.yml)
+
 Basscamp 2.1 is an interactive browser course for four-string electric bass in **E1 A1 D2 G2** tuning. Each of 12 songs is a chapter. Across 84 daily lessons and 141 song sections, you can study a groove, hear the band, practice each pitched phrase and put the whole song together. All days are available immediately.
 
 ## Start with one song
@@ -27,7 +29,7 @@ The **Practice band** is a full-length instrumental teaching arrangement. Every 
 
 ## Share a chapter
 
-The [public Basscamp app](https://basscamp.quicksage8192.chatgpt.site/) is available to anyone with the URL. Under the practice band’s transport, **Copy song link** copies a link that opens the complete instrumental arrangement, ready for the recipient to press Play. If the browser blocks clipboard access, select and copy the displayed link. Only the built-in song ID goes in a chapter link. Your files, scores, mic settings, and bookmarks stay on your device. Each site address and browser profile keeps its own progress.
+The [GitHub Pages app](https://huckstar.github.io/basscamp/) is available to anyone with the URL. Under the practice band’s transport, **Copy song link** copies a link that opens the complete instrumental arrangement, ready for the recipient to press Play. If the browser blocks clipboard access, select and copy the displayed link. Only the built-in song ID goes in a chapter link. Your files, scores, mic settings, and bookmarks stay on your device. Each site address and browser profile keeps its own progress. If you started on the [original site](https://basscamp.quicksage8192.chatgpt.site/), your progress stays there.
 
 ## Play with a recording
 
@@ -111,6 +113,12 @@ Visit `http://localhost:3000/`. The server reads only the production directory a
 Use `npm run build:site` to create only the hosted files. For an independent deployment, set `VITE_BASSCAMP_URL` to the new site’s absolute URL before building. This updates the Copy song link button.
 
 **Single-file version** — The build creates `dist/Basscamp.html` with the app, bass and band samples, demo mix, separation model, fonts, artwork and credits embedded. Save it and open it in a modern browser for offline practice. Some browsers restrict mic access or progress storage for local files. In that case use the HTTPS preview or localhost.
+
+## GitHub Pages
+
+Push changes to `main` or merge a pull request into it. [Publish Basscamp](https://github.com/huckstar/basscamp/actions/workflows/pages.yml) installs the locked dependencies on Node.js 24, runs the tests with FFmpeg and builds the site with `npm run build:site`. A failed test or build leaves the current site in place.
+
+GitHub Pages serves the root of `gh-pages`. The workflow maintains that branch, sets the public address for chapter links and checks [the live revision](https://huckstar.github.io/basscamp/version.txt) against the source commit. Make edits on `main`. For a manual redeploy, select **Actions → Publish Basscamp → Run workflow** on `main`. The workflow uses GitHub’s built-in token and needs no personal access token.
 
 ## Verification
 

@@ -72,12 +72,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           repo="repos/$GITHUB_REPOSITORY"
-          if [[ "$(gh api "$repo/git/ref/heads/main" --jq .object.sha)" != "$GITHUB_SHA" ]]; then
+          latest=$(gh api "$repo/git/ref/heads/main" --jq .object.sha)
+          if [[ "$latest" != "$GITHUB_SHA" ]]; then
             echo "A newer push has superseded this build."
             exit 0
           fi
           test "$(cat dist/version.txt)" = "$GITHUB_SHA"
-          rsync -a --delete --exclude=/.git --exclude=/.github --exclude=/CNAME dist/ site/
+          # Even different revisions can have the same file size and timestamp.
+          rsync -a --checksum --delete --exclude=/.git --exclude=/.github --exclude=/CNAME dist/ site/
           cd site
           touch .nojekyll
           git add -A
@@ -90,11 +92,14 @@ jobs:
 
           # A push made with GITHUB_TOKEN may need an explicit Pages build.
           sleep 10
-          if [[ "$(gh api "$repo/pages/builds/latest" --jq 'select(.status != "errored") | .commit')" != "$(git rev-parse HEAD)" ]]; then
+          building=$(gh api "$repo/pages/builds/latest" --jq 'select(.status != "errored") | .commit')
+          if [[ "$building" != "$(git rev-parse HEAD)" ]]; then
             gh api --method POST "$repo/pages/builds"
           fi
           for attempt in {1..60}; do
-            if [[ "$(curl -fsS --max-time 10 "${VITE_BASSCAMP_URL}version.txt?rev=$GITHUB_SHA&try=$attempt")" == "$GITHUB_SHA" ]]; then
+            query="?rev=$GITHUB_SHA&try=$attempt"
+            if curl -fsS --max-time 10 "${VITE_BASSCAMP_URL}version.txt$query" | cmp -s version.txt - &&
+               curl -fsS --max-time 10 "$VITE_BASSCAMP_URL$query" | cmp -s index.html -; then
               echo "Published [$GITHUB_SHA]($VITE_BASSCAMP_URL) to GitHub Pages." >> "$GITHUB_STEP_SUMMARY"
               exit 0
             fi
