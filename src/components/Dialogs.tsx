@@ -18,6 +18,7 @@ import { defaultMix, preview } from '../music/engine'
 import { dateKey, passScore, lessonKey } from '../progress'
 import type { Studio } from '../useStudio'
 import { Dialog } from './Layout'
+import { SignIn, ProfileSync } from './Account'
 import { Cover, Fire, Bolt, GoalStar } from './Artwork'
 import { Fretboard, fretName } from './Fretboard'
 import { CatBadge } from './Mascot'
@@ -359,6 +360,7 @@ function Profile({ studio: s }: { studio: Studio }) {
           </p>
         </div>
       </div>
+      <ProfileSync studio={s} />
       <button className="settings-link" onClick={() => s.open('goal')}>
         Daily goal{' '}
         <span>
@@ -410,8 +412,10 @@ function Profile({ studio: s }: { studio: Studio }) {
       )}
       <p className="micro-copy">
         {s.course.storageIssue
-          ? 'Browser storage is blocked. Progress will only last until the page is closed.'
-          : 'Your progress is stored in this browser on this device.'}
+          ? 'Browser storage is blocked. Offline changes may be lost when you close the page.'
+          : s.course.cloud.account
+            ? 'Progress syncs across signed-in devices. Audio, recordings, input delay and motion settings stay on this device.'
+            : 'Guest progress stays in this browser on this device.'}
       </p>
       <button className="link" onClick={() => s.open('read')}>
         How to play <ArrowRight size={16} />
@@ -603,6 +607,8 @@ export function Dialogs({ studio: s }: { studio: Studio }) {
       return <Settings studio={s} />
     case 'goal':
       return <Goal studio={s} />
+    case 'signin':
+      return <SignIn studio={s} />
     case 'profile':
       return <Profile studio={s} />
     case 'library':

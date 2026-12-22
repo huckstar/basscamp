@@ -1,44 +1,20 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { songs, pad } from './music/course'
+import {
+  eventId,
+  xpPerMode,
+  type Effort,
+  type Input,
+  type LessonStats,
+  type Progress,
+  type Stage,
+} from './cloud/model'
+import type { ProgressStore } from './cloud/store'
 
-export type Mode = 'Listen' | 'Practice' | 'Challenge'
-export type Stage = Mode | 'Ear' | 'Lesson' | 'Rhythm' | 'Jam'
-export type Input = 'mic' | 'tap'
-export type Effort = { score: number; speed: number }
-export type LessonStats = {
-  Listen?: string
-  Practice?: string
-  Challenge?: string
-  Ear?: string
-  Lesson?: string
-  Rhythm?: string
-  Jam?: string
-  passages?: number[]
-  mic?: Effort
-  tap?: Effort
-}
-export type Progress = {
-  chapterDays?: Record<string, number>
-  phrases?: Record<string, number[]>
-  lastSong: string
-  lessons: Record<string, LessonStats>
-  goal: number
-  days: Record<string, number>
-  saved: string[]
-  latency: number
-  reduced: boolean
-}
-export const xpPerMode: Record<Stage, number> = {
-  Listen: 5,
-  Practice: 10,
-  Challenge: 15,
-  Ear: 5,
-  Lesson: 5,
-  Rhythm: 5,
-  Jam: 10,
-}
+export type { Mode, Stage, Input, Effort, LessonStats, Progress } from './cloud/model'
+export { xpPerMode } from './cloud/model'
+
 export const passScore = 70
-const key = 'basscamp-progress-v1'
 export const lessonKey = (id: string, d: number) => (d === 0 ? id : id + '-day' + (d + 1))
 export function finishedDay(progress: Progress, id: string, d: number) {
   const h = progress.lessons[lessonKey(id, d)]
@@ -49,24 +25,6 @@ export const completedDays = (progress: Progress, id: string) =>
 export function resumeDay(progress: Progress, id: string) {
   const day = progress.chapterDays?.[id] ?? 0
   return Number.isInteger(day) && day >= 0 && day <= 6 ? day : 0
-}
-function initial(): Progress {
-  const defaults: Progress = {
-    lastSong: songs[0].id,
-    lessons: {},
-    goal: 30,
-    days: {},
-    saved: [],
-    latency: 0,
-    reduced: false,
-  }
-  try {
-    const stored = JSON.parse(localStorage.getItem(key) ?? 'null')
-    if (!stored?.lessons || !stored?.days || !Array.isArray(stored?.saved)) return defaults
-    return { ...defaults, ...stored }
-  } catch {
-    return defaults
-  }
 }
 export function dateKey(date = new Date()) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
@@ -95,8 +53,10 @@ export function credit(
 ) {
   const history: LessonStats = { ...p.lessons[id] }
   const passed = mode !== 'Challenge' || (performance?.score ?? 0) >= passScore
-  const xp = passed && history[mode] !== day ? xpPerMode[mode] : 0
-  if (passed) history[mode] = day
+  const event = eventId(id, mode)
+  const awards = p.earned?.[day] ?? []
+  const xp = passed && history[mode] !== day && !awards.includes(event) ? xpPerMode[mode] : 0
+  if (passed && day > (history[mode] ?? '')) history[mode] = day
   if (performance) {
     const { score, speed, input } = performance,
       best = history[input]
@@ -108,13 +68,20 @@ export function credit(
     progress: {
       ...p,
       lessons: { ...p.lessons, [id]: history },
+      earned: xp ? { ...p.earned, [day]: [...awards, event] } : p.earned,
       days: xp ? { ...p.days, [day]: (p.days[day] ?? 0) + xp } : p.days,
     },
   }
 }
 // Whole daily passes earn credit directly. If a learner works section by
 // section, all sections assigned to that lesson must be covered instead.
-export function sectionCredit(p: Progress, id: string, first: number, last: number, part: number | null) {
+export function sectionCredit(
+  p: Progress,
+  id: string,
+  first: number,
+  last: number,
+  part: number | null,
+) {
   const history = p.lessons[id] ?? {}
   const parts =
     part === null
@@ -128,38 +95,28 @@ export function sectionCredit(p: Progress, id: string, first: number, last: numb
       : { progress: updated, xp: 0 }
   return { ...result, complete, covered: parts.length, total: last - first + 1 }
 }
-export function useProgress() {
-  const [progress, setProgress] = useState(initial)
-  const current = useRef(progress)
-  const [storageIssue, setStorageIssue] = useState(false)
+export function useProgress(store: ProgressStore) {
+  const state = useSyncExternalStore(store.subscribe, store.snapshot)
+  const { progress, storageIssue } = state
   const [day, setDay] = useState(dateKey)
-  const update = useCallback((patch: Partial<Progress>) => {
-    current.current = { ...current.current, ...patch }
-    setProgress(current.current)
-  }, [])
+  const update = store.update
   const award = useCallback(
     (id: string, mode: Stage, performance?: Effort & { input: Input }) => {
-      const result = credit(current.current, id, mode, performance)
+      const result = credit(store.snapshot().progress, id, mode, performance)
       update(result.progress)
       return result.xp
     },
-    [update],
+    [store, update],
   )
   const markPassage = useCallback(
     (id: string, first: number, last: number, part: number | null) => {
-      const result = sectionCredit(current.current, id, first, last, part)
+      const result = sectionCredit(store.snapshot().progress, id, first, last, part)
       update(result.progress)
       return result
     },
-    [update],
+    [store, update],
   )
-  useEffect(() => {
-    try {
-      localStorage.setItem(key, JSON.stringify(progress))
-    } catch {
-      setStorageIssue(true)
-    }
-  }, [progress])
+  useEffect(store.start, [store])
   useEffect(() => {
     const refresh = () => setDay(dateKey())
     window.addEventListener('focus', refresh)
@@ -169,9 +126,20 @@ export function useProgress() {
       window.clearInterval(interval)
     }
   }, [])
+  const totals = useMemo(() => stats(progress), [progress, day])
   return useMemo(
-    () => ({ progress, stats: stats(progress), update, award, markPassage, storageIssue }),
-    [progress, day, update, award, markPassage, storageIssue],
+    () => ({
+      progress,
+      stats: totals,
+      update,
+      award,
+      markPassage,
+      storageIssue,
+      cloud: state,
+      sync: store.sync,
+      logout: store.logout,
+    }),
+    [progress, totals, update, award, markPassage, storageIssue, state, store],
   )
 }
 export type CourseProgress = ReturnType<typeof useProgress>

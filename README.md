@@ -4,6 +4,17 @@
 
 Basscamp 2.1 is an interactive browser course for four-string electric bass in **E1 A1 D2 G2** tuning. Each of 12 songs is a chapter. Across 84 daily lessons and 141 song sections, you can study a groove, hear the band, practice each pitched phrase and put the whole song together. All days are available immediately.
 
+## Sync your practice
+
+1. Open [Basscamp on GitHub Pages](https://huckstar.github.io/basscamp/) or [Basscamp on ChatGPT Sites](https://basscamp.quicksage8192.chatgpt.site/). Choose **Sign in → Sign in with ChatGPT**. The course also works as a guest.
+2. On GitHub Pages, finish by choosing **Connect GitHub Pages** on the Basscamp sign-in screen. Sign in with the same ChatGPT account on each site and device you use.
+3. If a browser already has guest work, choose **Merge guest progress** to include it. Repeat on any other browser or site with an older save. **Keep guest progress separate** leaves those results local. Your original guest copy stays available when you sign out.
+4. Open the cat avatar for sync status, **Sync now**, or **Sign out**. The app saves changes as you practice and checks for updates on focus and every 45 seconds while visible. If you lose connectivity in an open tab, pending changes are stored locally and retried when the connection returns. Wait for **Synced** before clearing browser data.
+
+Lessons, completed sections, phrase practice, XP, streaks, best mic and tap scores, daily goals, saved songs and the last song and day you selected follow your account. Daily credit is combined by activity. Where older saves contain only a total for a date, the higher total is retained to avoid counting the same practice twice. Another device’s resume position appears in your profile without interrupting playback.
+
+Sign-out affects the current site in this browser. On the original site, **Disconnect GitHub Pages** also revokes access for all linked Pages browsers. A Pages connection lasts up to 90 days. Guest saves are local to each browser and site.
+
 ## Start with one song
 
 1. Pick a song in **Song library** or start with Queen. Put on headphones if you plan to use a microphone.
@@ -29,7 +40,7 @@ The **Practice band** is a full-length instrumental teaching arrangement. Every 
 
 ## Share a chapter
 
-The [GitHub Pages app](https://huckstar.github.io/basscamp/) is available to anyone with the URL. Under the practice band’s transport, **Copy song link** copies a link that opens the complete instrumental arrangement, ready for the recipient to press Play. If the browser blocks clipboard access, select and copy the displayed link. Only the built-in song ID goes in a chapter link. Your files, scores, mic settings, and bookmarks stay on your device. Each site address and browser profile keeps its own progress. If you started on the [original site](https://basscamp.quicksage8192.chatgpt.site/), your progress stays there.
+The [GitHub Pages app](https://huckstar.github.io/basscamp/) is available to anyone with the URL. Under the practice band’s transport, **Copy song link** copies a link that opens the complete instrumental arrangement, ready for the recipient to press Play. If the browser blocks clipboard access, select and copy the displayed link. Only the built-in song ID goes in a chapter link. Signing in and sharing a song never gives other learners access to your progress.
 
 ## Play with a recording
 
@@ -70,8 +81,8 @@ In the U.S., noncommercial purpose is one factor in [fair use](https://www.copyr
 - If your hits consistently score late or early, select **Check input delay**. After four lower clicks, play six short open E notes with the higher clicks. At least four consistent attacks are needed. Review the suggested offset before applying it. This estimate includes both hardware lag and your own playing. You can also adjust it manually.
 - The detector estimates one pitch at a time. Challenge assesses attack pitch and timing. It cannot distinguish two fingerings of the same pitch, grade muting or tell whether you used a hammer-on, slap or pick. The ear drills and song guides help with those details. Chords, distortion, room reflections and speaker bleed can affect accuracy.
 - Mic audio stays in memory on this device. Basscamp never plays the mic through speakers, saves mic audio or uploads it. Switching away from the tab releases the mic. Select **Mic on → Turn off** to disconnect explicitly.
-- The app stores progress, bookmarks, input delay and preferences in this browser under `basscamp-progress-v1`. Browser profiles and site addresses each have their own save. Storage may be temporary in private browsing or when local storage is blocked.
-- Saved imports use the browser’s IndexedDB database `basscamp-recordings-v1`. The source audio and tiny practice checkpoints are stored separately. Only the optional external links to recordings or credits open other sites.
+- Guest saves use `basscamp-progress-v1`. Signed-in learners have a separate account cache and a private progress record in the Basscamp database. The app sends only course results, bookmarks, goals and resume information for sync. Input delay and motion preferences stay on the device. Private browsing and storage restrictions can limit offline saves.
+- Saved imports use the browser’s IndexedDB database `basscamp-recordings-v1`. The source audio and tiny practice checkpoints are stored separately. Recordings, separated tracks, custom timing edits and practice markers inside imported recordings stay on this device.
 
 ## Course
 
@@ -94,7 +105,7 @@ The full-length guides are practice arrangements. Their bars, song forms, tempos
 
 ## Run from source
 
-Use Node.js 24 and npm. No API keys, account, database or server-side audio processing are required.
+Use Node.js 24 and npm. Guest mode runs locally without an API key, account or database. Sign-in is available on the two official HTTPS sites. Local builds and the standalone HTML remain guest-only.
 
 ```sh
 npm ci
@@ -120,6 +131,14 @@ Push changes to `main` or merge a pull request into it. [Publish Basscamp](https
 
 GitHub Pages serves the root of `gh-pages`. The workflow maintains that branch, sets the public address for chapter links and checks [the live revision](https://huckstar.github.io/basscamp/version.txt) against the source commit. Make edits on `main`. For a manual redeploy, select **Actions → Publish Basscamp → Run workflow** on `main`. The workflow uses GitHub’s built-in token and needs no personal access token.
 
+## Account service
+
+The original site runs a Cloudflare Worker with a Sites-managed D1 binding named `DB`. ChatGPT Sites handles sign-in and supplies the trusted user ID on that host. Account records are keyed by a digest of the site-specific ID. Deploy the Worker only behind that identity layer. A plain server that accepts client-supplied identity headers is unsafe.
+
+GitHub Pages is a static client. Its top-level sign-in uses a one-time code, a browser-held random verifier and a fixed return URL. The code expires after two minutes. A revocable, progress-only grant is held in IndexedDB. The database holds its digest. Pages never receives a ChatGPT access token. Requests are restricted to the two origins in `src/cloud/protocol.ts`. As with any GitHub Pages project, use only trusted scripts on the owner's shared web origin.
+
+The Worker code is in `worker/`, the schema migration is in `drizzle/` and the shared client logic is in `src/cloud/`. In the Sites checkout, retain the managed project ID in `.openai/hosting.json`, set `d1` to `DB` and omit the `static` field. Build with `npm run build:site` followed by `node scripts/worker.mjs`. Publish through Sites to apply migrations and deploy the server and assets. Pushes to `main` deploy the Pages client only. Publish backend changes through Sites before depending on them in a new client.
+
 ## Verification
 
 The tests use FFmpeg on PATH to decode the included bass samples. The browser checks use Python 3.10+ and Playwright with Chromium. Install the browser tools once in your preferred Python environment.
@@ -129,6 +148,8 @@ python3 -m pip install playwright
 python3 -m playwright install chromium
 npm test
 ```
+
+After building, run `python3 test/sync_browser.py` to test both origins in isolated browser profiles. It uses simulated sign-in, the real API handler and an in-memory SQLite database, without contacting a live account or starting a server.
 
 With the production server running, execute the browser tests in a second terminal.
 

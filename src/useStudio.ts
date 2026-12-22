@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { type Overlay } from './components/Layout'
 import { segmentOf, songs, type Segment, type Song, midiName } from './music/course'
+import type { ProgressStore } from './cloud/store'
 import { useProgress, resumeDay, type Mode, type Input, passScore } from './progress'
 import { sharedSong } from './chapters/share'
 import { chapters } from './chapters/arrangements'
@@ -33,8 +34,8 @@ const rateDefault = (s: Song) =>
 const cleanTransport = { position: 0, cycle: 0 }
 const clamp = (x: number, min: number, max: number) => Math.max(min, Math.min(max, x))
 
-export function useStudio() {
-  const course = useProgress()
+export function useStudio(store: ProgressStore) {
+  const course = useProgress(store)
   const mic = useBassInput()
   const { stop: stopMicrophone, status: micStatus } = mic
   const { update } = course
@@ -63,7 +64,9 @@ export function useStudio() {
   const rehearsed = recordings.track
     ? (recordings.entry?.drilled ?? [])
     : (course.progress.phrases?.[base.id] ?? [])
-  const day = resumeDay(course.progress, base.id)
+  // Never switch the playing exercise beneath a learner when another
+  // device syncs a newer resume position. Apply it when opening the song.
+  const [day, setDay] = useState(() => resumeDay(course.progress, base.id))
   const study = chapter.days[day]
   const lessonId = dayKey(chapter, day)
   const history = course.progress.lessons[lessonId]
@@ -165,6 +168,7 @@ export function useStudio() {
         setSection(0)
         setMode('Listen')
         setSong(s)
+        setDay(dayIndex ?? resumeDay(course.progress, s.id))
         setSpeed(rateDefault(s))
         setListenSpeed(1)
         setLoop(false)
@@ -224,7 +228,8 @@ export function useStudio() {
       setSpeed(rateDefault(base))
       setListenSpeed(1)
       setLoop(false)
-      update({ chapterDays: { ...course.progress.chapterDays, [base.id]: d } })
+      setDay(d)
+      update({ lastSong: base.id, chapterDays: { ...course.progress.chapterDays, [base.id]: d } })
       window.scrollTo({ top: 0, behavior: 'instant' })
     },
     [clearState, base, course.progress.chapterDays, update, leaveInvitation],

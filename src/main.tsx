@@ -11,8 +11,12 @@ import './chapter.css'
 import './jam.css'
 import { DayStrip } from './components/Plan'
 
-function App() {
-  const studio = useStudio()
+import { AccountGate } from './components/Account'
+import type { ProgressStore } from './cloud/store'
+import './account.css'
+
+function App({ store }: { store: ProgressStore }) {
+  const studio = useStudio(store)
   const { base: song, course, open, overlay, playing, pulse, jamPlaying } = studio
   return (
     <div className={course.progress.reduced ? 'reduce-motion' : ''}>
@@ -38,4 +42,6 @@ function App() {
     </div>
   )
 }
-createRoot(document.getElementById('root')!).render(<App />)
+createRoot(document.getElementById('root')!).render(
+  <AccountGate>{(store) => <App store={store} />}</AccountGate>,
+)

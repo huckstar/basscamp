@@ -5,11 +5,15 @@ import {
   BookOpen,
   Check,
   ChevronDown,
+  CloudCheck,
+  CloudOff,
+  CloudUpload,
   ChevronRight,
   LibraryBig,
   ListMusic,
   X,
 } from 'lucide-react'
+import { supported } from '../cloud/connection'
 import { songs, type Song, pad } from '../music/course'
 import { completedDays, finishedDay, type CourseProgress } from '../progress'
 import { topics } from '../chapters/topics'
@@ -22,6 +26,7 @@ export type Overlay =
   | 'library'
   | 'tuner'
   | 'profile'
+  | 'signin'
   | 'goal'
   | 'guide'
   | 'read'
@@ -45,6 +50,10 @@ export const Header = memo(function Header({
   course: CourseProgress
 }) {
   const { streak, total } = course.stats
+  const { account, status } = course.cloud
+  const pending = ['pending', 'syncing'].includes(status)
+  const failed = ['offline', 'error', 'expired', 'limit'].includes(status)
+  const Badge = failed ? CloudOff : pending ? CloudUpload : CloudCheck
   return (
     <header className="page-header">
       <div className="container header-wrap">
@@ -93,6 +102,11 @@ export const Header = memo(function Header({
             </span>
           </button>
           <div className="head-divider" />
+          {supported() && !account && (
+            <button className="header-login" onClick={() => open('signin')}>
+              Sign in
+            </button>
+          )}
           <button
             className="account-button"
             title="My progress and settings"
@@ -102,6 +116,16 @@ export const Header = memo(function Header({
             <span className="avatar">
               <CatBadge />
             </span>
+            {account && (
+              <span
+                className={'cloud-badge' + (failed ? ' warn' : pending ? ' saving' : '')}
+                title={
+                  failed ? 'Check progress sync' : pending ? 'Syncing progress' : 'Progress synced'
+                }
+              >
+                <Badge size={15} />
+              </span>
+            )}
             <ChevronDown size={17} strokeWidth={2.6} />
           </button>
         </div>
@@ -134,7 +158,10 @@ export const Hero = memo(function Hero({
 }) {
   const width = Math.max(...song.lines.map((s) => s!.length))
   return (
-    <div className="hero" style={{ backgroundColor: song.color, '--burst': song.burst } as CSSProperties}>
+    <div
+      className="hero"
+      style={{ backgroundColor: song.color, '--burst': song.burst } as CSSProperties}
+    >
       <Mascot playing={playing} pulse={pulse} />
       <div className="hero-info" key={song.id}>
         <div className="lesson-tags">
@@ -148,7 +175,8 @@ export const Hero = memo(function Hero({
         </h1>
         <div
           className={
-            'song-meta' + (song.artist.length > 15 ? ' long' : song.artist.length >= 9 ? ' medium' : '')
+            'song-meta' +
+            (song.artist.length > 15 ? ' long' : song.artist.length >= 9 ? ' medium' : '')
           }
         >
           <span>{song.artist}</span>
@@ -208,7 +236,9 @@ export const Sidebar = memo(function Sidebar({
             return (
               <button
                 key={i}
-                className={'lesson-row' + (current ? ' current' : '') + (complete ? ' studied' : '')}
+                className={
+                  'lesson-row' + (current ? ' current' : '') + (complete ? ' studied' : '')
+                }
                 onClick={() => (current ? open('plan') : select(i))}
                 aria-current={current ? 'step' : undefined}
                 aria-label={`Day ${i + 1}, ${study.title}, ${topics[study.topic].title}${complete ? ', completed' : ''}`}
@@ -289,7 +319,12 @@ export function Dialog({ title, children, close, name, eyebrow }: DialogProps) {
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           const r = e.currentTarget.getBoundingClientRect()
-          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+          if (
+            e.clientX < r.left ||
+            e.clientX > r.right ||
+            e.clientY < r.top ||
+            e.clientY > r.bottom
+          )
             close()
         }
       }}
