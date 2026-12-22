@@ -115,7 +115,9 @@ export class OnsetTracker {
       this.pending = false
     }
     const reattack =
-      (this.lastEnergy < floor * 0.45 && level > floor * 2.66) ||
+      // A fast repeat can leave just one quiet frame. The leading edge of
+      // the new pluck can already be in that frame, barely above the floor.
+      (this.lastEnergy < floor * 1.26 && level > Math.max(floor * 2.66, this.lastEnergy * 2.5)) ||
       level > Math.max(old * 1.56, this.lastEnergy * 1.22, floor * 1.26)
     this.lastEnergy = level
     if (

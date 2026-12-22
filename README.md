@@ -1,8 +1,8 @@
 # Basscamp
 
-[Play Basscamp](https://huckstar.github.io/basscamp/) · [Try a full song](https://huckstar.github.io/basscamp/?play=funky) · [Deployment status](https://github.com/huckstar/basscamp/actions/workflows/pages.yml)
+[Play Basscamp](https://huckstar.github.io/basscamp/) · [Explore 12 new songs](https://huckstar.github.io/basscamp/?library=new) · [Try a full song](https://huckstar.github.io/basscamp/?play=i-just-might) · [Deployment status](https://github.com/huckstar/basscamp/actions/workflows/pages.yml)
 
-Basscamp 2.1 is an interactive browser course for four-string electric bass in **E1 A1 D2 G2** tuning. Each of 12 songs is a chapter. Across 84 daily lessons and 141 song sections, you can study a groove, hear the band, practice each pitched phrase and put the whole song together. All days are available immediately.
+Basscamp 2.2 is an interactive browser course for four-string electric bass in **E1 A1 D2 G2** tuning. Each of the 24 songs has its own seven-day chapter. Across 168 daily lessons and 291 song sections, you can study a groove, hear the band, practice each pitched phrase and put the whole song together. All days are available immediately.
 
 ## Sync your practice
 
@@ -14,6 +14,14 @@ Basscamp 2.1 is an interactive browser course for four-string electric bass in *
 Lessons, completed sections, phrase practice, XP, streaks, best mic and tap scores, daily goals, saved songs and the last song and day you selected follow your account. Daily credit is combined by activity. Where older saves contain only a total for a date, the higher total is retained to avoid counting the same practice twice. Another device’s resume position appears in your profile without interrupting playback.
 
 Sign-out affects the current site in this browser. On the original site, **Disconnect GitHub Pages** also revokes access for all linked Pages browsers. A Pages connection lasts up to 90 days. Guest saves are local to each browser and site.
+
+## Find your next bass line
+
+Select **Song library → New songs** to browse the latest additions by year. Tap a cover to hear a short bass-and-drums preview. Tap it again to stop, or tap the title to open the chapter. Previews leave your lesson and XP unchanged. Search by title, artist, year or technique and use the level filter to narrow the list.
+
+- Start with **Dracula** to practice stopping a note cleanly while moving between strings.
+- Try **Espresso** to feel the last sixteenth of a bar pull you into the next downbeat.
+- For a challenge, slow **Dean Town** to 50%. Play four even notes per beat, then try the melody on Day 2.
 
 ## Start with one song
 
@@ -101,6 +109,25 @@ In the U.S., noncommercial purpose is one factor in [fair use](https://www.copyr
 | 11     | Jaco Pastorius · Come On, Come Over   | Legato and repeated attacks                |
 | 12     | Muse · Hysteria                       | Continuous sixteenths and position changes |
 
+### New songs
+
+Each link opens the full practice band. Choose **Day 1** in the chapter plan to start at the first exercise. You can open the collection directly on [GitHub Pages](https://huckstar.github.io/basscamp/?library=new) or [ChatGPT Sites](https://basscamp.quicksage8192.chatgpt.site/?library=new).
+
+| Chapter | Song | Year | Level | Main skill |
+| --- | --- | --- | --- | --- |
+| 13 | [ROSÉ & Bruno Mars · APT.](https://huckstar.github.io/basscamp/?play=apt) | 2024 | Beginner | Steady eighths and a half-time bridge |
+| 14 | [Tame Impala · Dracula](https://huckstar.github.io/basscamp/?play=dracula) | 2025 | Beginner | Note length and changing strings |
+| 15 | [Billie Eilish · CHIHIRO](https://huckstar.github.io/basscamp/?play=chihiro) | 2024 | Beginner | Open strings, rests and long notes |
+| 16 | [Sabrina Carpenter · Espresso](https://huckstar.github.io/basscamp/?play=espresso) | 2024 | Intermediate | Pocket and sixteenth-note pickups |
+| 17 | [Bruno Mars · I Just Might](https://huckstar.github.io/basscamp/?play=i-just-might) | 2026 | Intermediate | Root, fifth, sixth and a walking fill |
+| 18 | [RAYE · WHERE IS MY HUSBAND!](https://huckstar.github.io/basscamp/?play=husband) | 2025 | Intermediate | Brass accents, cutoffs and inversions |
+| 19 | [Måneskin · I WANNA BE YOUR SLAVE](https://huckstar.github.io/basscamp/?play=maneskin) | 2021 | Intermediate | Rock accents and slides |
+| 20 | [Tame Impala · The Less I Know the Better](https://huckstar.github.io/basscamp/?play=the-less-i-know) | 2015 | Intermediate | Slides and octave shifts |
+| 21 | [Dua Lipa · Don’t Start Now](https://huckstar.github.io/basscamp/?play=dont-start-now) | 2019 | Advanced | Disco octaves and anticipation |
+| 22 | [Red Hot Chili Peppers · Dark Necessities](https://huckstar.github.io/basscamp/?play=dark-necessities) | 2016 | Advanced | Slap, pop and muting |
+| 23 | [Thundercat · Them Changes](https://huckstar.github.io/basscamp/?play=them-changes) | 2015 | Advanced | Seventh chords and voice leading |
+| 24 | [Vulfpeck · Dean Town](https://huckstar.github.io/basscamp/?play=dean-town) | 2016 | Advanced | Sixteenth-note endurance and phrasing |
+
 The full-length guides are practice arrangements. Their bars, song forms, tempos, rhythms, ornaments and fingerings are simplified and can differ from a particular record or live performance. _Seven Nation Army_ adapts the guitar hook. _Superstition_ adapts the clavinet riff in E, one semitone above the recording. The guide for each study links to the recorded song for listening practice.
 
 ## Run from source
@@ -149,7 +176,9 @@ python3 -m playwright install chromium
 npm test
 ```
 
-After building, run `python3 test/sync_browser.py` to test both origins in isolated browser profiles. It uses simulated sign-in, the real API handler and an in-memory SQLite database, without contacting a live account or starting a server.
+After building, run `python3 test/collection_browser.py` to check the collection link, search, filters, audio previews, phone layouts and the full-song controls in the new chapters. By default it loads the built files in an isolated browser without starting a server. Set `BASSCAMP_URL` to check a hosted build.
+
+Run `python3 test/sync_browser.py` to test both origins in isolated browser profiles. It uses simulated sign-in, the real API handler and an in-memory SQLite database, without contacting a live account or starting a server.
 
 With the production server running, execute the browser tests in a second terminal.
 
@@ -160,14 +189,14 @@ python3 test/chapter_checks.py
 python3 test/chapter_checks.py full
 ```
 
-`BASSCAMP_URL` overrides the browser test address. The integration checks exercise lesson selection, all 12 fretboard exercises, timing and scoring, input calibration, ear training, persistence, denied mic permission, tuning and offline audio. The capture check feeds a temporary WAV file to Chromium’s simulated microphone to verify the MediaDevices path. The chapter suite tests a daily session, phrase navigation, offline neural separation, mixer output using known test tones, timing edits, saving, deletion and simulated mic feedback. The separate full check takes about three minutes and follows all 14 sections of the Queen practice arrangement. None of these tests needs a physical microphone. Test the particular interface and room you plan to use before relying on timing scores.
+`BASSCAMP_URL` overrides the browser test address. The integration checks exercise lesson selection, all 24 opening fretboard exercises, timing and scoring, input calibration, ear training, persistence, denied mic permission, tuning and offline audio. The capture check feeds a temporary WAV file to Chromium’s simulated microphone to verify the MediaDevices path. The chapter suite tests a daily session, phrase navigation, offline neural separation, mixer output using known test tones, timing edits, saving, deletion and simulated mic feedback. The separate full check takes about three minutes and follows all 14 sections of the Queen practice arrangement. None of these tests needs a physical microphone. Test the particular interface and room you plan to use before relying on timing scores.
 
 ## Code map
 
-- `src/music/course.ts` holds the song data, strings, durations and coaching. One tick is a sixteenth note. The start position, fret and sounding length define a note. Rests are gaps between events.
-- `src/chapters/arrangements.ts` contains each chapter and daily assignment. `score.ts` builds playable bars and excerpts, `topics.ts` supplies concepts and checks, and `timeline.ts` maps the score to recording time.
+- `src/music/course.ts` and `src/music/modern.ts` hold the song data, strings, durations and coaching. `src/music/useAudition.ts` plays preview phrases from the chapter score. One tick is a sixteenth note. The start position, fret and sounding length define a note. Rests are gaps between events.
+- `src/chapters/arrangements.ts` and `src/chapters/modern.ts` contain the chapter scores and daily assignments. `score.ts` builds playable bars and excerpts, `topics.ts` supplies concepts and checks, and `timeline.ts` maps the score to recording time.
 - `src/audio/` handles the rolling band scheduler, stereo waveform-similarity overlap-add playback, live pitch review, file import and worker-based source separation. See [the model build notes](scripts/model/README.md) for the optional conversion pipeline.
-- `src/audio/bandChart.ts` and `drumChart.ts` supply the section-specific voicings, lead lines, rhythms, fills and rests. `instruments.ts` schedules local samples and synthesized keyboard voices. The electric bass and the other instrument buses stay separate up to the final mix.
+- `src/audio/bandChart.ts`, `modernBand.ts` and `drumChart.ts` supply the section-specific voicings, lead lines, rhythms, fills and rests. `instruments.ts` schedules local samples and synthesized keyboard voices. The electric bass and the other instrument buses stay separate up to the final mix.
 - `src/music/engine.ts` schedules sampled bass, synthesized drill drums and clicks on the Web Audio clock. `src/music/ear.ts` creates controlled listening contrasts.
 - `src/music/mic.ts`, `pitch.ts` and `alignment.ts` handle device selection, pitch and attack tracking, and the optional offset estimate.
 - `src/music/judge.ts` matches playing to targets. `src/useStudio.ts` controls transport, note progression, loops and lesson transitions. `src/progress.ts` handles daily credit and best scores.

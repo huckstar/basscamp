@@ -3,7 +3,7 @@ import { type Overlay } from './components/Layout'
 import { segmentOf, songs, type Segment, type Song, midiName } from './music/course'
 import type { ProgressStore } from './cloud/store'
 import { useProgress, resumeDay, type Mode, type Input, passScore } from './progress'
-import { sharedSong } from './chapters/share'
+import { newLibraryLink, sharedSong } from './chapters/share'
 import { chapters } from './chapters/arrangements'
 import { dayKey, sectionClip, type Clip } from './chapters/score'
 import { detectedClip, studyBlocks } from './chapters/timeline'
@@ -46,8 +46,9 @@ export function useStudio(store: ProgressStore) {
   const leaveInvitation = useCallback(() => {
     setInvitation(undefined)
     const url = new URL(window.location.href)
-    if (url.searchParams.has('play')) {
+    if (url.searchParams.has('play') || url.searchParams.has('library')) {
       url.searchParams.delete('play')
+      url.searchParams.delete('library')
       try {
         window.history.replaceState(null, '', url.href)
       } catch {
@@ -96,7 +97,9 @@ export function useStudio(store: ProgressStore) {
   const [jamStart, setJamStart] = useState<number | null>(null)
   const [mode, setMode] = useState<Mode>('Listen')
   const [section, setSection] = useState<Segment>(0)
-  const [overlay, setOverlay] = useState<Overlay>(null)
+  const [overlay, setOverlay] = useState<Overlay>(() =>
+    !invitation && newLibraryLink(window.location.search) ? 'library' : null,
+  )
   const [pop, setPop] = useState<Popover>(null)
   const [listenSpeed, setListenSpeed] = useState(1)
   const [speed, setSpeed] = useState(() => rateDefault(song))

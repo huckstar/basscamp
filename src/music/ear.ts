@@ -108,6 +108,98 @@ export function listeningPair(song: Song): EarStudy {
         'Near the end of the first bar, listen for the smaller of the two pitch changes.',
         'F, F♯, F is a tight chromatic turn. A quick hammer-on and pull-off can give you all three notes from a single pluck.',
       )
+    case 'tower':
+      variation.notes = notes.filter((n) => n.tick % 4 === 0)
+      return make(
+        'Which take has more attacks between the beats?',
+        'Keep tapping quarter notes. Listen for a second pluck between two taps.',
+        'The extra eighths land on the “&”. They add energy while the drum tempo stays the same.',
+      )
+    case 'fangs':
+      notes
+        .filter((n) => n.tick % 16 === 0)
+        .forEach((n) => {
+          n.length = 1.25
+        })
+      return make(
+        'Which take holds the first note past beat 2?',
+        'Count “1, 2, &”. Listen for the end of the low sound before the next attack.',
+        'The first E-flat rings into beat 2. The short answers sound more distinct after a long note.',
+      )
+    case 'door':
+      notes.push({ ...notes[0], tick: 12, length: 2 })
+      notes.sort((a, b) => a.tick - b.tick)
+      return make(
+        'Which take leaves the fourth beat of bar one empty?',
+        'Count four beats from the first C. Ignore the drum hit on 4 and listen for the bass.',
+        'There is a rest after the last C. Let that space set up the open A in the next bar.',
+      )
+    case 'cup':
+      variation.notes = notes.filter((n) => n.tick !== 15)
+      return make(
+        'Which groove has an extra note just before the low A?',
+        'The A lands on beat 1 of bar two. Listen for a very short high sound just before it.',
+        'G on the last sixteenth of the first bar gives the next A a quick lead-in. Try singing that pair on its own.',
+      )
+    case 'jukebox':
+      notes[3].midi = notes[2].midi
+      return make(
+        'Which phrase rises from C to D and comes back?',
+        'Follow the notes around beat 3 in the first bar. Do they stay on one pitch or move up a step?',
+        'The open D sits a whole step above C. That little lift from the fifth to the sixth brightens the F chord.',
+      )
+    case 'ring':
+      notes[0].length = 5.9
+      notes[5].length = 3.95
+      return make(
+        'Which take cuts off the opening notes sooner?',
+        'After the first B-flat, listen for the silence before the next attack.',
+        'A short release lets a horn or snare answer in the gap. Count the same beats whether the note is held or stopped.',
+      )
+    case 'boots':
+      notes[3].midi = notes[0].midi
+      return make(
+        'Which opening jumps up on beat 3?',
+        'Hum the first three C-sharps. Listen for a different pitch on the fourth attack.',
+        'Moving up to E adds a minor third above C-sharp and makes the repeated low notes sound stronger on the return.',
+      )
+    case 'maze':
+      notes[4].midi = notes[3].midi
+      delete notes[4].technique
+      return make(
+        'Which take climbs into the long E before bar two?',
+        'Listen at the end of the first bar for a rise that stays high.',
+        'The slide goes up three frets from C-sharp to E. Keep your finger in contact with the string throughout the move.',
+      )
+    case 'mirror':
+      for (const note of notes) if ([4, 8, 20, 24].includes(note.tick)) note.midi -= 12
+      return make(
+        'Which take jumps up an octave on beats 2 and 3?',
+        'Focus on the bright high answers to the repeated low notes in each bar.',
+        'An octave keeps the letter name of a note and doubles its frequency. Moving two strings and two frets higher gives that sound.',
+      )
+    case 'bulb':
+      variation.notes = notes.filter((n) => n.technique !== 'pop')
+      return make(
+        'Which take answers the thumb with higher notes?',
+        'Listen for the bright, short sounds just after the low attacks.',
+        'The higher pops give a second voice to the low thumb rhythm. A small release of the index finger is enough.',
+      )
+    case 'heart':
+      notes[3].midi++
+      return make(
+        'Which first climb stops just below the octave?',
+        'Compare the long top note of each first bar. Listen for the lower of the two peaks.',
+        'A-sharp is the major seventh above B. Moving it one fret higher makes it B again, an octave above the first note.',
+      )
+    case 'city':
+      variation.notes = notes.filter((n) => n.tick % 4 !== 2)
+      return make(
+        'Which pattern has four notes on every beat?',
+        'Say “1 e & a”. In one take there is no pluck on the “&”.',
+        'Sixteen equal attacks make a full bar of sixteenths. Group them in fours to keep the pulse clear.',
+        2,
+      )
     case 'bolt':
       variation.notes = notes.filter((_, i) => i % 4 !== 3)
       return make(

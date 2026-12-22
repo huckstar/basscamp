@@ -203,6 +203,26 @@ def verify(browser,api):
     expect(b.get_by_role('heading',name='Good Times',exact=True)).to_be_visible()
     expect(b.locator('.lesson-row.current')).to_have_attribute('aria-current','step')
     assert saved(b)['chapterDays']['times']==4
+    # A new chapter must survive the server allowlist and keep legacy progress.
+    click(b,'Song library')
+    click(b,'New songs')
+    click(b,'Save Dean Town')
+    b.locator('.library-song',has_text='Dean Town').click()
+    b.locator('.lesson-row').nth(1).click()
+    click(b,'Practice')
+    for _ in range(b.locator('.tab-note').count()):
+        b.locator('.fret-cell.target').click()
+    expect(b.locator('.practice-win')).to_be_visible()
+    finish(b)
+    a.reload()
+    finish(a)
+    expect(a.get_by_role('heading',name='Dean Town',exact=True)).to_be_visible()
+    data=saved(a)
+    assert data==saved(b)
+    assert data['chapterDays']['dean-town']==1 and data['chapterDays']['times']==4
+    assert data['lessons']['dean-town-day2']['Practice'] and 'dean-town' in data['saved']
+    assert data['lessons']['dust']['Practice']=='2026-01-11' and sum(data['days'].values())==25
+    print('New chapter, bookmark, lesson and legacy progress sync on both origins passed.')
     profile(a)
     click(a,'Disconnect GitHub Pages')
     click(a,'Confirm disconnect')

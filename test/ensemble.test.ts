@@ -18,7 +18,7 @@ for (let m = 28; m <= 58; m += 3) {
 }
 for (const speed of [0.6, 1, 1.25])
   it(
-    'all 84 daily phrases at ' + speed + '×',
+    'all 168 daily phrases at ' + speed + '×',
     () => {
       for (const chapter of chapters)
         for (const day of chapter.days) {
@@ -49,5 +49,5 @@ for (const speed of [0.6, 1, 1.25])
           ).toBeGreaterThanOrEqual(minimum)
         }
     },
-    30000,
+    60000,
   )

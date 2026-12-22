@@ -1,17 +1,20 @@
 import type { Bar, Chapter } from '../chapters/score'
 import { channel, parts, type Part, type Tone, type Voice, type MeasureParts } from './parts'
 import { drumChart } from './drumChart'
+import { modernBand } from './modernBand'
 
 const chromatic: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 }
 const above = (midi: number, floor: number) => floor + ((((midi - floor) % 12) + 12) % 12)
 function harmony(symbol: string) {
   const root = chromatic[symbol[0]] + (symbol[1] === '#' ? 1 : symbol[1] === 'b' ? -1 : 0)
   const suffix = symbol.replace(/^[A-G][b#]?/, '')
-  const third = suffix.startsWith('m') ? 3 : 4
+  const majorSeven = suffix.startsWith('maj')
+  const third = suffix.startsWith('m') && !majorSeven ? 3 : 4
+  const seventh = majorSeven ? 11 : 10
   const degrees = suffix.includes('9')
-    ? [third, 10, 14]
+    ? [third, seventh, 14]
     : suffix.includes('7')
-      ? [third, 7, 10]
+      ? [third, 7, seventh]
       : [0, third, 7]
   const triad = (floor: number) => degrees.map((d) => above(root + d, floor)).sort((a, b) => a - b)
   const bass = above(root, 40)
@@ -163,7 +166,10 @@ const funkPiano: Line[] = [
 export function fadeFor(chapter: Chapter, bar: Bar) {
   if (bar.texture !== 'fade') return 1
   const left = chapter.bars.length - bar.index
-  return Math.min(1, 0.12 + (left - 1) / Math.min(8, chapter.sections[bar.section].count - 1))
+  return Math.min(
+    1,
+    0.12 + (left - 1) / Math.max(1, Math.min(8, chapter.sections[bar.section].count - 1)),
+  )
 }
 
 function score(c: Chapter, bar: Bar): MeasureParts {
@@ -787,7 +793,7 @@ function score(c: Chapter, bar: Bar): MeasureParts {
       break
     }
     default:
-      throw new Error('Missing band chart for ' + id)
+      modernBand(c, bar, { chord, add, chordHit, chops, scratch, keys, power, horns })
   }
   const hits = drumChart(c, bar)
   const active = new Set<Part>(tones.map((t) => channel[t.voice]))

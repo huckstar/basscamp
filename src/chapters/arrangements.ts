@@ -3,6 +3,7 @@
 // for a player's particular recording or live version.
 import { songs, type Song } from '../music/course'
 import { scoreTools, type Chapter } from './score'
+import { modernChapter } from './modern'
 
 export function arrange(song: Song): Chapter {
   const { bar: b, core, loop: r, shift: up, change: ch, teach: t, add: s, finish } = scoreTools(song)
@@ -941,7 +942,7 @@ export function arrange(song: Song): Chapter {
       break
     }
     default:
-      throw new Error('No chapter for ' + song.id)
+      return modernChapter(song)
   }
   return finish()
 }

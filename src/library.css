@@ -1,0 +1,268 @@
+/* Record previews are a separate button so opening a chapter stays explicit. */
+.library .library-search select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%231c1920' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right 10px center;
+  background-repeat: no-repeat;
+  padding-right: 32px;
+}
+.library .filters {
+  border-bottom: 0;
+  padding-bottom: 11px;
+}
+.filters .new-songs[aria-pressed='false'] {
+  background: var(--yellow);
+}
+.filters .new-songs[aria-pressed='false']:hover {
+  background: #ffcd32;
+}
+.library-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--muted);
+  padding: 2px var(--p) 12px;
+  border-bottom: 1.5px solid var(--line);
+}
+.library-hint > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.library-hint [role='alert'] {
+  color: #933719;
+}
+.library-row {
+  gap: 14px;
+  padding-inline: 12px 6px;
+}
+.library-list {
+  overscroll-behavior: contain;
+}
+.library-song {
+  min-width: 0;
+  padding-inline: 0;
+}
+.library-song .lesson-label > strong {
+  font-size: 17px;
+  line-height: 1.17;
+}
+.library .lesson-label .library-skill {
+  color: #5b448d;
+  font-size: 13px;
+  font-weight: 680;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.library-skill .equalizer {
+  height: 15px;
+  width: 18px;
+  transform: scale(0.7);
+}
+.library-row.previewing {
+  background: #ece5ff;
+}
+.listen-cover {
+  position: relative;
+  flex: none;
+  border-radius: 10px;
+  transition: transform 0.16s ease;
+}
+.listen-cover:hover {
+  transform: rotate(-3deg) scale(1.04);
+}
+.listen-cover .cover {
+  width: 58px;
+  height: 58px;
+  border-radius: 11px;
+}
+.cover-control {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  height: 24px;
+  width: 24px;
+  border: 1.6px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 0 1px var(--ink);
+  border-radius: 50%;
+}
+.cover-control .lucide-play {
+  margin-left: 2px;
+}
+.listen-cover:hover .cover-control,
+.listen-cover[aria-pressed='true'] .cover-control {
+  color: var(--paper);
+  background: var(--ink);
+}
+.library .library-level {
+  width: 133px;
+  flex: none;
+}
+.library .bpm {
+  min-width: 84px;
+}
+@media (max-width: 790px) {
+  .library-row {
+    gap: 12px;
+  }
+  .library-song {
+    gap: 7px;
+  }
+  .library .library-level {
+    width: 118px;
+  }
+  .library .filters {
+    gap: 6px;
+  }
+  .library .filters button {
+    padding-inline: 11px;
+  }
+  .library-genre {
+    display: none;
+  }
+}
+@media (max-width: 700px) {
+  .library .library-search select {
+    background-position: right 6px center;
+    padding-left: 10px;
+    max-width: 133px;
+    padding-right: 24px;
+    font-weight: 650;
+  }
+  .library .filters button {
+    font-size: 14px;
+    min-height: 33px;
+  }
+  .library .filters {
+    padding-block: 13px 10px;
+  }
+  .library-list {
+    padding: 6px 10px 16px;
+  }
+  .library-row {
+    padding: 2px 5px 2px 9px;
+  }
+  .library-song .lesson-label > strong {
+    font-size: 16px;
+  }
+  .library .bpm {
+    min-width: 76px;
+    font-size: 13px;
+  }
+  .listen-cover .cover {
+    width: 51px;
+    height: 51px;
+  }
+  .library .save {
+    width: 36px;
+  }
+}
+@media (max-width: 565px) {
+  .library .bpm {
+    display: none;
+  }
+  .library-song .lesson-label {
+    gap: 3px;
+  }
+  .library-hint {
+    font-size: 12.5px;
+  }
+  .library-row {
+    gap: 11px;
+  }
+  .library .lesson-label > span {
+    font-size: 13px;
+  }
+  .library .filters button {
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 400px) {
+  .library .library-search select {
+    width: 111px;
+    font-size: 13px;
+    padding-left: 7px;
+    padding-right: 17px;
+    background-position: right 2px center;
+  }
+  .library .filters {
+    gap: 5px;
+  }
+  .library .filters button {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  .library-row {
+    gap: 10px;
+    padding-inline: 6px 3px;
+  }
+  .library .save {
+    width: 32px;
+  }
+  .listen-cover .cover {
+    width: 47px;
+    height: 47px;
+  }
+  .library-hint {
+    font-size: 12px;
+  }
+  .library-song .lesson-label > strong {
+    font-size: 15px;
+  }
+}
+@media (max-width: 355px) {
+  .library .filters button {
+    padding-inline: 7px;
+  }
+  .library .filters button svg,
+  .library-hint svg {
+    display: none;
+  }
+  .library-hint {
+    flex-wrap: wrap;
+  }
+  .library .library-search select {
+    max-width: 103px;
+  }
+  .library .search-input {
+    padding-inline: 7px;
+    gap: 4px;
+  }
+  .library .search-input > svg {
+    display: none;
+  }
+}
+@media (max-height: 535px) {
+  .library .dialog-head {
+    padding-block: 12px 8px;
+  }
+  .library .dialog-head h2 {
+    font-size: 22px;
+  }
+  .library .filters {
+    padding-block: 8px;
+    gap: 5px;
+  }
+  .library .filters button {
+    padding-block: 4px;
+    min-height: 29px;
+  }
+  .library .library-hint {
+    padding-bottom: 7px;
+  }
+  .dialog.library {
+    max-height: calc(100dvh - 16px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .listen-cover:hover {
+    transform: none;
+  }
+}

@@ -42,6 +42,7 @@ export function drumChart(c: Chapter, bar: Bar): Hit[] {
     }
     return hits
   }
+  const halfTime = id === 'apt' && section.name === 'Half-time bridge'
   const heavy = kit === 'driving' || id === 'army' || id === 'sunshine'
   const thin = id === 'stop' && texture === 'pulse' && i < 4
   const reggae = id === 'stop' && texture === 'space'
@@ -70,7 +71,11 @@ export function drumChart(c: Chapter, bar: Bar): Hit[] {
       if (beat === (i % 2 ? 2 : 1) || id === 'super') add('softHat', t + 1, 0.31)
       if ((i + beat) % 3 === 0 || id === 'super') add('softHat', t + 3, 0.43)
     }
-    const backbeat = swing ? (meter === 7 ? [1, 4, 6] : [1, 3]).includes(beat) : beat % 2 === 1
+    const backbeat = halfTime
+      ? beat === 2
+      : swing
+        ? (meter === 7 ? [1, 4, 6] : [1, 3]).includes(beat)
+        : beat % 2 === 1
     if (reggae && beat === 2) add('rim', t)
     else if (!reggae && (backbeat || build)) {
       const pad = toms
@@ -91,6 +96,37 @@ export function drumChart(c: Chapter, bar: Bar): Hit[] {
     case 'money':
       kicks = meter === 7 ? [0, 8, 12, 20] : [0, 8, 10]
       break
+    case 'apt':
+      kicks = halfTime ? [0, 6, 14] : lift ? [0, 2, 6, 8, 12, 14] : [0, 6, 8, 14]
+      break
+    case 'chihiro':
+      kicks = soft ? [0, 8] : lift ? [0, 4, 8, 12] : [0, 6, 10, 14]
+      break
+    case 'i-just-might':
+      kicks = lift ? [0, 3, 6, 8, 12, 14] : [0, 3, 8, i % 2 ? 10 : 14]
+      break
+    case 'husband':
+      kicks = [0, 6, 8, 10]
+      if (lift && !fill) add('rim', 14, 0.64)
+      break
+    case 'maneskin':
+      kicks = soft ? [0, 8] : [0, 4, 6, 8, 12, 14]
+      break
+    case 'dark-necessities':
+      kicks = lift || index < 8 ? [0, 6, 8, 14] : [0, 3, 8, 11, 14]
+      break
+    case 'them-changes':
+      kicks = i % 2 ? [0, 3, 6, 10, 14] : [0, 6, 8, 11]
+      add('ghost', 9, 0.41)
+      break
+    case 'dean-town':
+      kicks = i % 2 ? [0, 3, 6, 8, 14] : [0, 6, 8, 11]
+      if (!fill) add('open', 14, 0.48)
+      break
+    case 'dracula':
+    case 'espresso':
+    case 'the-less-i-know':
+    case 'dont-start-now':
     case 'dust':
     case 'times':
       kicks = [0, 4, 8, 12]

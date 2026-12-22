@@ -1,3 +1,5 @@
+import { modern } from './modern'
+
 export const strings = ['G', 'D', 'A', 'E'] as const
 export const tuning = [43, 38, 33, 28] as const
 export const noteNames = ['C', 'C♯', 'D', 'D♯', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'A♯', 'B']
@@ -6,7 +8,14 @@ export const midiName = (midi: number, octave = true) =>
 export const frequency = (midi: number) => 440 * 2 ** ((midi - 69) / 12)
 export const pad = (n: number) => String(n).padStart(2, '0')
 
-export type Genre = 'Rock' | 'Funk' | 'Funk rock'
+export type Genre =
+  | 'Rock'
+  | 'Funk'
+  | 'Funk rock'
+  | 'Pop rock'
+  | 'Alt pop'
+  | 'Disco pop'
+  | 'Funk pop'
 export type Level = 'Beginner' | 'Intermediate' | 'Advanced'
 export type Kit = 'disco' | 'rock' | 'funk' | 'swing' | 'blues' | 'driving'
 export type Note = {
@@ -25,6 +34,7 @@ type NoteDef = [
 ]
 export type Song = {
   id: string
+  year: number
   title: string
   lines: [string, string?]
   artist: string
@@ -58,8 +68,20 @@ export type Song = {
     | 'pepper'
     | 'wave'
     | 'bolt'
+    | 'tower'
+    | 'fangs'
+    | 'door'
+    | 'cup'
+    | 'jukebox'
+    | 'ring'
+    | 'boots'
+    | 'maze'
+    | 'mirror'
+    | 'bulb'
+    | 'heart'
+    | 'city'
 }
-type Definition = Omit<Song, 'title' | 'meter' | 'ticks' | 'notes' | 'split'> & {
+export type Definition = Omit<Song, 'title' | 'meter' | 'ticks' | 'notes' | 'split'> & {
   meter?: number
   bars?: number
   split?: number
@@ -97,6 +119,7 @@ function song({ meter = 4, bars = 2, split, riff, ...rest }: Definition): Song {
 export const songs: Song[] = [
   song({
     id: 'dust',
+    year: 1980,
     lines: ['Another One', 'Bites the Dust'],
     artist: 'Queen',
     genre: 'Funk rock',
@@ -134,6 +157,7 @@ export const songs: Song[] = [
   }),
   song({
     id: 'army',
+    year: 2003,
     lines: ['Seven Nation', 'Army'],
     artist: 'The White Stripes',
     genre: 'Rock',
@@ -167,6 +191,7 @@ export const songs: Song[] = [
   }),
   song({
     id: 'together',
+    year: 1969,
     lines: ['Come', 'Together'],
     artist: 'The Beatles',
     genre: 'Rock',
@@ -200,6 +225,7 @@ export const songs: Song[] = [
   }),
   song({
     id: 'times',
+    year: 1979,
     lines: ['Good Times'],
     artist: 'Chic',
     genre: 'Funk',
@@ -238,6 +264,7 @@ export const songs: Song[] = [
   }),
   song({
     id: 'funky',
+    year: 1976,
     lines: ['Play That', 'Funky Music'],
     artist: 'Wild Cherry',
     genre: 'Funk rock',
@@ -273,6 +300,7 @@ export const songs: Song[] = [
   }),
   song({
     id: 'money',
+    year: 1973,
     lines: ['Money'],
     artist: 'Pink Floyd',
     genre: 'Rock',
@@ -310,6 +338,7 @@ export const songs: Song[] = [
   }),
   song({
     id: 'sunshine',
+    year: 1967,
     lines: ['Sunshine of', 'Your Love'],
     artist: 'Cream',
     genre: 'Rock',
@@ -346,6 +375,7 @@ export const songs: Song[] = [
   }),
   song({
     id: 'feelgood',
+    year: 1965,
     lines: ['I Got You', '(I Feel Good)'],
     artist: 'James Brown',
     genre: 'Funk',
@@ -381,6 +411,7 @@ export const songs: Song[] = [
   }),
   song({
     id: 'super',
+    year: 1972,
     lines: ['Superstition'],
     artist: 'Stevie Wonder',
     genre: 'Funk',
@@ -418,6 +449,7 @@ export const songs: Song[] = [
   }),
   song({
     id: 'stop',
+    year: 2002,
     lines: ['Can’t Stop'],
     artist: 'Red Hot Chili Peppers',
     genre: 'Funk rock',
@@ -460,6 +492,7 @@ export const songs: Song[] = [
   }),
   song({
     id: 'comeon',
+    year: 1976,
     lines: ['Come On,', 'Come Over'],
     artist: 'Jaco Pastorius',
     genre: 'Funk',
@@ -503,6 +536,7 @@ export const songs: Song[] = [
   }),
   song({
     id: 'hysteria',
+    year: 2003,
     lines: ['Hysteria'],
     artist: 'Muse',
     genre: 'Rock',
@@ -544,6 +578,7 @@ export const songs: Song[] = [
       [15, 'A7'],
     ],
   }),
+  ...modern.map(song),
 ]
 
 export type Segment = 0 | 1 | 2

@@ -156,7 +156,10 @@ export const Hero = memo(function Hero({
   playing: boolean
   pulse: number
 }) {
-  const width = Math.max(...song.lines.map((s) => s!.length))
+  const width = Math.max(...song.lines.map((line) => line?.length ?? 0))
+  const wide =
+    width >= 15 ||
+    song.lines.some((line) => line && line.length > 10 && line === line.toUpperCase())
   return (
     <div
       className="hero"
@@ -168,7 +171,7 @@ export const Hero = memo(function Hero({
           <span className="number-tag">Chapter {pad(songs.indexOf(song) + 1)}</span>
           <Difficulty level={song.level} />
         </div>
-        <h1 className={width > 12 ? 'long' : ''}>
+        <h1 className={wide ? 'wide' : width > 12 ? 'long' : ''}>
           {song.lines.map((line) => (
             <span key={line}>{line}</span>
           ))}

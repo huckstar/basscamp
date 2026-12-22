@@ -24,13 +24,14 @@ import {
   type Progress,
 } from '../src/progress'
 
-it('has 12 complete chapters, 84 day plans and a lesson for every topic', () => {
+it('has 24 complete chapters, 168 day plans and a lesson for every topic', () => {
+  expect(chapters).toHaveLength(24)
   expect(chapters.map((c) => c.song.id)).toEqual(songs.map((s) => s.id))
-  expect(chapters.flatMap((c) => c.days)).toHaveLength(84)
+  expect(chapters.flatMap((c) => c.days)).toHaveLength(168)
   expect(new Set(chapters.flatMap((c) => c.days.map((d) => d.topic)))).toEqual(
     new Set(Object.keys(topics)),
   )
-  expect(chapters.flatMap((c) => c.sections)).toHaveLength(141)
+  expect(chapters.flatMap((c) => c.sections)).toHaveLength(291)
 })
 for (const c of chapters)
   describe(c.song.title, () => {

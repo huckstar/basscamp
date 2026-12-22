@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import type { Song } from '../music/course'
 import { Star } from './Mascot'
+import { ModernSleeve } from './ModernSleeves'
 
 const black = '#1b191a',
   cream = '#fff8db',
@@ -324,6 +325,8 @@ function Sleeve({ theme, id }: { theme: Song['theme']; id: string }) {
           ))}
         </>
       )
+    default:
+      return <ModernSleeve theme={theme} />
   }
 }
 export function Cover({ song }: { song: Song }) {

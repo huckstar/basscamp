@@ -104,7 +104,7 @@ def course(browser):
     page = visit(browser)
     click(page, 'Song library')
     page.get_by_label('Difficulty', exact=True).select_option('Advanced')
-    assert page.locator('.library-row').count() == 4
+    assert page.locator('.library-row').count() == 8
     page.get_by_placeholder('Search songs').fill('cant')
     assert page.locator('.library-row').count() == 1
     page.locator('.save').click()
@@ -120,7 +120,7 @@ def course(browser):
     page.reload()
     expect(page.locator('.daily-count')).to_contain_text('60 XP')
     assert saved(page)['saved'] == ['stop']
-    for i in range(12):
+    for i in range(24):
         click(page,'Song library')
         page.locator('.library-song').nth(i).click()
         expect(page.locator('.number-tag')).to_contain_text(f'{i+1:02d}')
@@ -147,7 +147,7 @@ def course(browser):
         expect(page.locator('.practice-win')).to_contain_text(f'{n} / {n}')
         click(page,'Listen')
         print('notes and stages OK', i+1, page.locator('h1').inner_text().replace('\n',' '),n)
-    assert sum(saved(page)['days'].values()) == 120
+    assert sum(saved(page)['days'].values()) == 240
     page.close()
 
 
