@@ -133,8 +133,8 @@ export class ProgressStore {
     window.clearTimeout(this.delay)
     this.delay = window.setTimeout(() => void this.sync(), 450)
   }
-  async importGuest() {
-    const other = fromGuest(guestProgress())
+  importGuest = async (guest: Progress) => {
+    const other = fromGuest(guest)
     if (!this.access || !hasWork(other)) return
     const next = merge(this.state.progress, other)
     this.emit(

@@ -81,17 +81,22 @@ export function sectionCredit(
   first: number,
   last: number,
   part: number | null,
+  day = dateKey(),
 ) {
   const history = p.lessons[id] ?? {}
   const parts =
     part === null
       ? Array.from({ length: last - first + 1 }, (_, i) => i + first)
       : [...new Set([...(history.passages ?? []), part])].filter((x) => x >= first && x <= last)
-  const updated = { ...p, lessons: { ...p.lessons, [id]: { ...history, passages: parts } } }
+  const record: LessonStats = { ...history, passages: parts }
+  if (part !== null && first < last && !history.Jam && !history.passages?.includes(part)) {
+    record.lastPassage = day
+  }
+  const updated = { ...p, lessons: { ...p.lessons, [id]: record } }
   const complete = parts.length === last - first + 1
   const result =
     complete && (part === null || first === last || !history.Jam)
-      ? credit(updated, id, 'Jam')
+      ? credit(updated, id, 'Jam', undefined, day)
       : { progress: updated, xp: 0 }
   return { ...result, complete, covered: parts.length, total: last - first + 1 }
 }
@@ -136,6 +141,7 @@ export function useProgress(store: ProgressStore) {
       markPassage,
       storageIssue,
       cloud: state,
+      importGuest: store.importGuest,
       sync: store.sync,
       logout: store.logout,
     }),

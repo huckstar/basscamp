@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { type Database, progressAPI } from '../worker/progress'
 import { API, HOME, PAGES, random, digest, linkReturn, loginPath } from '../src/cloud/protocol'
 import { changed, fromGuest, initialProgress, merge, shared } from '../src/cloud/model'
-import { credit, sectionCredit, stats } from '../src/progress'
+import { credit, finishedDay, sectionCredit, stats } from '../src/progress'
 
 describe('Cloud progress', () => {
   const day = '2026-11-18'
@@ -66,6 +66,29 @@ describe('Cloud progress', () => {
       mic: { score: 99, speed: 0.7 },
     })
     expect(sectionCredit({ ...guest, ...p }, 'army', 0, 3, 3).complete).toBe(true)
+  })
+  it('finishes a multi-section play-along split across two offline devices just once', () => {
+    const id = 'dust-day4'
+    const practice = credit(guest, id, 'Practice', undefined, day).progress
+    const base = credit(practice, id, 'Lesson', undefined, day).progress
+    const a = sectionCredit(base, id, 5, 7, 5, day).progress
+    const b = sectionCredit(base, id, 5, 7, 7, '2026-11-19').progress
+    const c = sectionCredit(b, id, 5, 7, 6, '2026-11-19').progress
+    expect(merge(a, b).lessons[id].Jam).toBeUndefined()
+    const complete = merge(a, c)
+    expect(complete.lessons[id].Jam).toBe('2026-11-19')
+    expect(finishedDay({ ...guest, ...complete }, 'dust', 3)).toBe(true)
+    expect(complete.days).toEqual({ [day]: 15, '2026-11-19': 10 })
+    expect(merge(c, a)).toEqual(complete)
+    expect(merge(complete, c)).toEqual(complete)
+    expect(merge(complete, a)).toEqual(complete)
+    expect(merge(complete, complete)).toEqual(complete)
+  })
+  it('keeps the full-song pass separate from partial sections', () => {
+    const parts = Array.from({ length: 14 }, (_, i) => i)
+    const partial = { ...guest, lessons: { 'dust-day7': { passages: parts, lastPassage: day } } }
+    expect(shared(partial).lessons['dust-day7'].Jam).toBeUndefined()
+    expect(shared(partial).days).toEqual({})
   })
   it('preserves previously accumulated daily totals when importing old saves', () => {
     const a = fromGuest({

@@ -28,7 +28,7 @@ import {
   SyncError,
 } from '../cloud/connection'
 import { guestProgress, ProgressStore, type SyncStatus } from '../cloud/store'
-import { hasWork, shared } from '../cloud/model'
+import { hasWork, shared, type Progress } from '../cloud/model'
 import { resumeDay, stats } from '../progress'
 import { songs } from '../music/course'
 import type { Studio } from '../useStudio'
@@ -164,11 +164,31 @@ function GateCard({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
+type GuestSave = { guest: Progress; tag: string; mark: string }
+
+async function guestSave(account: string, automatic: boolean): Promise<GuestSave | null> {
+  const guest = guestProgress()
+  if (!hasWork(guest)) return null
+  const tag = 'basscamp-import-v1:' + account
+  const mark = await digest(JSON.stringify(shared(guest)))
+  const previous = localStorage.getItem(tag)
+  if (previous === 'merged:' + mark || (automatic && previous === mark)) return null
+  return { guest, tag, mark }
+}
+
+function rememberChoice(save: GuestSave, include: boolean) {
+  try {
+    localStorage.setItem(save.tag, (include ? 'merged:' : '') + save.mark)
+  } catch {
+    /* The next sign-in will ask again. */
+  }
+}
+
 type Screen =
   | { kind: 'loading' }
   | { kind: 'ready'; store: ProgressStore }
   | { kind: 'link'; state: string; label: string; account: string }
-  | { kind: 'decide'; store: ProgressStore; tag: string; mark: string }
+  | { kind: 'decide'; store: ProgressStore; save: GuestSave }
   | { kind: 'problem'; message: string; retryLink?: string; store?: ProgressStore }
 
 async function begin(): Promise<Screen> {
@@ -205,10 +225,9 @@ async function begin(): Promise<Screen> {
       store,
     }
   }
-  if (result && hasWork(guestProgress())) {
-    const tag = 'basscamp-import-v1:' + access.account
-    const mark = await digest(JSON.stringify(shared(guestProgress())))
-    if (localStorage.getItem(tag) !== mark) return { kind: 'decide', store, tag, mark }
+  if (result) {
+    const save = await guestSave(access.account, true)
+    if (save) return { kind: 'decide', store, save }
   }
   return { kind: 'ready', store }
 }
@@ -310,17 +329,13 @@ export function AccountGate({ children }: { children: (store: ProgressStore) => 
         </a>
       </GateCard>
     )
-  const { store, tag, mark } = screen
-  const guest = guestProgress(),
+  const { store, save } = screen
+  const { guest } = save,
     totals = stats(guest)
   async function choose(include: boolean) {
     setBusy(true)
-    if (include) await store.importGuest()
-    try {
-      localStorage.setItem(tag, mark)
-    } catch {
-      /* The next sign-in will ask again. */
-    }
+    if (include) await store.importGuest(save.guest)
+    rememberChoice(save, include)
     setScreen({ kind: 'ready', store })
   }
   return (
@@ -328,7 +343,7 @@ export function AccountGate({ children }: { children: (store: ProgressStore) => 
       <div className="account-hint">
         <ShieldCheck size={18} /> Signed in as {store.snapshot().account?.label}
       </div>
-      <p>This browser has guest progress. Add it to your account or keep it separate.</p>
+      <p>This browser has guest progress. Add it now or merge it later from your profile.</p>
       <div className="import-totals">
         <strong>{totals.total} XP</strong>
         <span>
@@ -368,8 +383,22 @@ export function ProfileSync({ studio: s }: { studio: Studio }) {
   const { cloud, sync, logout } = s.course
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
-  const [confirm, setConfirm] = useState<'signout' | 'disconnect' | null>(null)
+  const [confirm, setConfirm] = useState<'signout' | 'disconnect' | 'merge' | null>(null)
+  const [save, setSave] = useState<GuestSave | null>(null)
   const { account, status, lastSync, dirty } = cloud
+  useEffect(() => {
+    let current = true
+    if (account) {
+      guestSave(account.account, false)
+        .then((pending) => {
+          if (current) setSave(pending)
+        })
+        .catch(() => {})
+    }
+    return () => {
+      current = false
+    }
+  }, [account])
   if (!supported())
     return (
       <p className="small-note">
@@ -456,12 +485,35 @@ export function ProfileSync({ studio: s }: { studio: Studio }) {
           Resume {song.title} · Day {day + 1}
         </button>
       )}
+      {save && status !== 'expired' && (
+        <button
+          className="resume-cloud"
+          disabled={busy}
+          onClick={async () => {
+            if (confirm !== 'merge') {
+              setConfirm('merge')
+              return
+            }
+            setBusy(true)
+            await s.course.importGuest(save.guest)
+            rememberChoice(save, true)
+            setSave(null)
+            setConfirm(null)
+            setMessage('Guest progress merged. Your guest copy is still on this device.')
+            setBusy(false)
+          }}
+        >
+          <Cloud size={16} /> {confirm === 'merge' ? 'Confirm merge' : 'Merge guest progress'}
+        </button>
+      )}
       {confirm && (
         <div className="sync-notice">
           <p>
             {confirm === 'disconnect'
               ? 'All GitHub Pages browsers will need to sign in again. Your account progress stays saved.'
-              : 'Some changes haven’t synced. Sign back in with this account on this browser to recover them.'}
+              : confirm === 'merge' && save
+                ? `Add this browser’s guest progress (${stats(save.guest).total} XP) to ${account.label}? Matching steps count once. This merge can’t be undone.`
+                : 'Some changes haven’t synced. Sign back in with this account on this browser to recover them.'}
           </p>
           <button onClick={() => setConfirm(null)}>Cancel</button>
         </div>

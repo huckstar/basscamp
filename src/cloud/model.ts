@@ -1,6 +1,8 @@
 // This module is shared by the browser and the progress Worker. Only fields
 // reconstructed here cross the network. Audio, filenames and mic settings stay local.
 import { songs } from '../music/course'
+import { chapters } from '../chapters/arrangements'
+import { dayKey } from '../chapters/score'
 
 export type Mode = 'Listen' | 'Practice' | 'Challenge'
 export type Stage = Mode | 'Ear' | 'Lesson' | 'Rhythm' | 'Jam'
@@ -8,6 +10,7 @@ export type Input = 'mic' | 'tap'
 export type Effort = { score: number; speed: number }
 export type LessonStats = Partial<Record<Stage, string>> & {
   passages?: number[]
+  lastPassage?: string
   mic?: Effort
   tap?: Effort
 }
@@ -43,9 +46,12 @@ export const initialProgress = (): Progress => ({
 })
 
 const ids = songs.map((s) => s.id)
-const lessonIds = ids.flatMap((id) =>
-  Array.from({ length: 7 }, (_, i) => (i ? id + '-day' + (i + 1) : id)),
+const assignments = new Map(
+  chapters.flatMap((chapter) =>
+    chapter.days.map((day) => [dayKey(chapter, day.index), day] as const),
+  ),
 )
+const lessonIds = [...assignments.keys()]
 const stages = Object.keys(xpPerMode) as Stage[]
 const values = new Map(
   lessonIds.flatMap((id) => stages.map((stage) => [id + ':' + stage, xpPerMode[stage]] as const)),
@@ -111,6 +117,21 @@ export function merge(a: Shared, b: Shared): Shared {
       Array.isArray(y?.passages) ? y.passages : [],
     )
     if (passages.length) l.passages = passages
+    // Separate offline devices can finish different sections of one day.
+    // Day seven always requires a continuous pass of the whole song.
+    const assignment = assignments.get(id)!
+    if (passages.length && assignment.index < 6 && assignment.first < assignment.last) {
+      for (const date of [x?.lastPassage, y?.lastPassage]) {
+        if (isDate(date) && date > (l.lastPassage ?? '')) l.lastPassage = date
+      }
+      if (!l.Jam && l.lastPassage) {
+        const assigned = passages.filter((n) => n >= assignment.first && n <= assignment.last)
+        if (assigned.length === assignment.last - assignment.first + 1) {
+          l.Jam = l.lastPassage
+          remember(l.Jam, eventId(id, 'Jam'))
+        }
+      }
+    }
     for (const mode of ['mic', 'tap'] as const) {
       const e = best(x?.[mode], y?.[mode])
       if (e) l[mode] = { score: e.score, speed: e.speed }

@@ -223,6 +223,24 @@ def verify(browser,api):
     finish(a)
     assert saved(a)['days']=={} and saved(a)['saved']==[]
     print('Resume across browsers, explicit revocation, logout, guest restoration and account isolation passed.')
+    a.reload()
+    finish(a)
+    profile(a)
+    click(a,'Merge guest progress')
+    expect(a.locator('.profile-cloud')).to_contain_text('5 XP')
+    click(a,'Cancel')
+    assert saved(a)['days']=={} and saved(a)['saved']==[]
+    click(a,'Merge guest progress')
+    click(a,'Confirm merge')
+    finish(a)
+    assert saved(a)['days']=={'2026-01-11':5} and saved(a)['saved']==['army']
+    expect(a.locator('.profile-cloud')).to_contain_text('Guest progress merged')
+    close(a)
+    a.reload()
+    finish(a)
+    profile(a)
+    expect(a.get_by_role('button',name='Merge guest progress')).to_have_count(0)
+    print('Deferred guest import, confirmation, cancellation and persistence passed.')
     assert not errors,errors
     a.context.close()
     b.context.close()
