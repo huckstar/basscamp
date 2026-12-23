@@ -26,6 +26,7 @@ import type { Studio } from '../useStudio'
 import { type Mode, passScore } from '../progress'
 import { midiName, type Segment } from '../music/course'
 import { Tab } from './Tab'
+import { FingerStrip } from './FingerGuide'
 import { NeckDemo, Practice, fretName } from './Fretboard'
 import { Metronome } from './Artwork'
 import { Equalizer } from './Layout'
@@ -447,6 +448,9 @@ export function Player({ studio: s }: { studio: Studio }) {
                 grades={s.grades}
                 noteNames={s.names}
               />
+            )}
+            {!s.challenge && (!s.practice || s.step < s.phrase.notes.length) && (
+              <FingerStrip studio={s} />
             )}
             {s.challenge && <ChallengeStatus studio={s} />}
             {s.practice ? <Practice studio={s} /> : <Transport studio={s} />}

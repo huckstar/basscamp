@@ -1,6 +1,6 @@
 # Basscamp
 
-[Play Basscamp](https://huckstar.github.io/basscamp/) · [Explore 12 new songs](https://huckstar.github.io/basscamp/?library=new) · [Try a full song](https://huckstar.github.io/basscamp/?play=i-just-might) · [Deployment status](https://github.com/huckstar/basscamp/actions/workflows/pages.yml)
+[Play Basscamp](https://huckstar.github.io/basscamp/) · [Finger guide](https://huckstar.github.io/basscamp/?guide=fingers) · [Explore 12 new songs](https://huckstar.github.io/basscamp/?library=new) · [Try a full song](https://huckstar.github.io/basscamp/?play=i-just-might) · [Deployment status](https://github.com/huckstar/basscamp/actions/workflows/pages.yml)
 
 Basscamp 2.2 is an interactive browser course for four-string electric bass in **E1 A1 D2 G2** tuning. Each of the 24 songs has its own seven-day chapter. Across 168 daily lessons and 291 song sections, you can study a groove, hear the band, practice each pitched phrase and put the whole song together. All days are available immediately.
 
@@ -22,6 +22,14 @@ Select **Song library → New songs** to browse the latest additions by year. Ta
 - Start with **Dracula** to practice stopping a note cleanly while moving between strings.
 - Try **Espresso** to feel the last sixteenth of a bar pull you into the next downbeat.
 - For a challenge, slow **Dean Town** to 50%. Play four even notes per beat, then try the melody on Day 2.
+
+## Get your fingers in place
+
+Choose **Finger guide** below the tab in **Listen** or **Practice**. Tap a note to hear it, use the left and right arrow keys to step through the pattern, or choose **Play slowly**. The guide pauses playback and leaves your practice step and XP alone. The fingerings are suggestions. Choose a comfortable position and shift your hand if a stretch feels tight.
+
+1. Open **Hand setup**. Tab numbers tell you the fret. A zero means play the string open. The hand drawing labels your index, middle, ring and pinky from 1 to 4. On the A string, try one finger per fret from 5 to 8. For the wider frets 1 to 3, try index, middle and pinky. Keep your fingertips curved and press just behind each fret wire. Choose **Left-handed** to mirror the hands and the practice neck. The browser remembers that preference on this device.
+2. Open **Rhythm** and play the thick open E string. Alternate index (**i**) and middle (**m**). Start with one pluck per click. For eighths say “1 & 2 & 3 & 4 &”. For sixteenths say “1 e & a” on each beat. In **Rests**, touch the string to stop it on a dash and keep counting. Save the next finger for the next pluck.
+3. Go to **This riff**. Follow the highlighted fingertips and the beat. A slide, hammer-on or pull-off sounds its landing note with the fretting hand. Slap and pop riffs show when to use your thumb and index. The same symbols appear on the filled dots in **Learn**. The microphone checks sound and timing. It cannot tell which finger you used.
 
 ## Start with one song
 
@@ -177,6 +185,8 @@ npm test
 ```
 
 After building, run `python3 test/collection_browser.py` to check the collection link, search, filters, audio previews, phone layouts and the full-song controls in the new chapters. By default it loads the built files in an isolated browser without starting a server. Set `BASSCAMP_URL` to check a hosted build.
+
+Run `python3 test/finger_browser.py` to check the finger guide, A-string diagrams, alternating plucks, rhythm audio and practice with a simulated microphone. It uses the same built files or `BASSCAMP_URL` override.
 
 Run `python3 test/sync_browser.py` to test both origins in isolated browser profiles. It uses simulated sign-in, the real API handler and an in-memory SQLite database, without contacting a live account or starting a server.
 

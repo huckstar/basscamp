@@ -15,6 +15,7 @@ import { AccountGate } from './components/Account'
 import type { ProgressStore } from './cloud/store'
 import './account.css'
 import './library.css'
+import './fingers.css'
 
 function App({ store }: { store: ProgressStore }) {
   const studio = useStudio(store)

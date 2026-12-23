@@ -11,6 +11,7 @@ import type { JamMemory } from './audio/useJam'
 import { useRecordings } from './audio/useRecordings'
 import { useBassInput } from './music/mic'
 import * as engine from './music/engine'
+import { planFingers } from './music/fingers'
 import { Judge, passes, type Result, type Judgement } from './music/judge'
 
 type Playback = {
@@ -18,6 +19,7 @@ type Playback = {
   seconds: number
   rate: number
   cycle: number
+  completedCycles: number
   queued: number
   loop: boolean
   judge?: Judge
@@ -97,9 +99,11 @@ export function useStudio(store: ProgressStore) {
   const [jamStart, setJamStart] = useState<number | null>(null)
   const [mode, setMode] = useState<Mode>('Listen')
   const [section, setSection] = useState<Segment>(0)
-  const [overlay, setOverlay] = useState<Overlay>(() =>
-    !invitation && newLibraryLink(window.location.search) ? 'library' : null,
-  )
+  const [overlay, setOverlay] = useState<Overlay>(() => {
+    if (invitation) return null
+    if (newLibraryLink(window.location.search)) return 'library'
+    return new URLSearchParams(window.location.search).get('guide') === 'fingers' ? 'fingers' : null
+  })
   const [pop, setPop] = useState<Popover>(null)
   const [listenSpeed, setListenSpeed] = useState(1)
   const [speed, setSpeed] = useState(() => rateDefault(song))
@@ -127,6 +131,7 @@ export function useStudio(store: ProgressStore) {
   const pulse = 60 / (song.bpm * currentSpeed)
   const input: Input = mic.on ? 'mic' : 'tap'
   const { position, cycle } = transport
+  const hands = useMemo(() => planFingers(song.notes, phrase, cycle), [song, phrase, cycle])
   const challenge = mode === 'Challenge'
   const practice = mode === 'Practice'
   const note = phrase.notes[Math.min(step, phrase.notes.length - 1)]
@@ -199,6 +204,7 @@ export function useStudio(store: ProgressStore) {
         if (
           overlay === 'tuner' ||
           overlay === 'guide' ||
+          overlay === 'fingers' ||
           overlay === 'read' ||
           overlay === 'connect'
         ) {
@@ -309,6 +315,8 @@ export function useStudio(store: ProgressStore) {
       state.seconds = seconds
       state.zero = engine.clock() + 0.009 - at * seconds
       state.duration = phrase.ticks * seconds
+      // Keep the plucking pattern continuous when the audio clock restarts.
+      state.completedCycles += state.cycle
       state.cycle = 0
       state.queued = 1
       engine.queue(song, phrase, state.zero, seconds, at)
@@ -473,7 +481,7 @@ export function useStudio(store: ProgressStore) {
     }
     const visible = judge ? Math.min(current, passes - 1) : current
     const t = Math.min(phrase.ticks - 0.01, (elapsed - visible * duration) / seconds)
-    setTransport({ position: Math.max(-16, t), cycle: visible })
+    setTransport({ position: Math.max(-16, t), cycle: state.completedCycles + visible })
     frame.current = requestAnimationFrame(nextFrame)
   }
   async function start(rate = currentSpeed) {
@@ -512,6 +520,7 @@ export function useStudio(store: ProgressStore) {
         seconds,
         rate,
         cycle: 0,
+        completedCycles: challenge ? 0 : cycle,
         judge,
         duration,
         queued: 1,
@@ -632,6 +641,7 @@ export function useStudio(store: ProgressStore) {
     mode,
     song,
     phrase,
+    hands,
     section,
     position: practice ? note.tick : position,
     cycle,

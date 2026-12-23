@@ -19,11 +19,11 @@ export const modern: Definition[] = [
     section: 'Chorus bounce',
     skill: 'Steady eighths',
     parts: ['A-flat pulse', 'B-flat lift'],
-    tip: 'Move the whole hand up two frets for the second bar. Keep plucking with the same two fingers.',
+    tip: 'Try index on fret 4 and ring on fret 6. If the reach feels wide, shift your whole hand two frets instead.',
     instructions: [
       'Start on fret 4 of the thick E string. Play four short A-flats. Say “1 & 2 &” and alternate index and middle fingers.',
       'Hold the next A-flat a little longer. Skip the “&” of 3 and play twice on “4 &”. Keep tapping all four beats with your foot.',
-      'Shift to E fret 6 for B-flat. Make the last two notes short enough to leave a breath before C arrives in the band part.',
+      'Play E fret 6 for B-flat. Make the last two notes short enough to leave a breath before C arrives in the band part.',
     ],
     listenFor:
       'Clap with the chant. Then listen underneath it for the bass stepping up, even as the rhythm repeats.',

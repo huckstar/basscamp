@@ -29,6 +29,7 @@ export type Overlay =
   | 'signin'
   | 'goal'
   | 'guide'
+  | 'fingers'
   | 'read'
   | 'connect'
   | 'mix'

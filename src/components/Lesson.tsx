@@ -19,21 +19,29 @@ import { barPhrase, type Bar } from '../chapters/score'
 import { Judge, passes, type Judgement, type Result } from '../music/judge'
 import { passScore } from '../progress'
 import { midiName } from '../music/course'
+import { planFingers, strokeKey, strokes, type HandCue } from '../music/fingers'
 import * as engine from '../music/engine'
 import { Dialog } from './Layout'
 
 type Playback = 'listen' | 'tap' | null
 type Run = { judge: Judge; zero: number }
-type RhythmProps = { bar: Bar; position: number; running: boolean; grades?: Record<number, Judgement> }
-function RhythmGrid({ bar, position, running, grades }: RhythmProps) {
+type RhythmProps = {
+  bar: Bar
+  position: number
+  running: boolean
+  grades?: Record<number, Judgement>
+  hands?: HandCue[]
+}
+function RhythmGrid({ bar, position, running, grades, hands }: RhythmProps) {
   // In a shuffle the "&" is the last triplet subdivision. Draw it at its
   // real location on the audio clock rather than lining it up halfway.
   const swing = bar.kit === 'swing'
   const subdivisions = swing ? ['', 'trip', '&'] : ['', 'e', '&', 'a']
   const desc = bar.notes
     .map(
-      (n) =>
+      (n, index) =>
         midiName(n.midi) +
+        (hands ? ' (' + strokes[hands[index].stroke].mark + ')' : '') +
         ' on beat ' +
         (Math.floor(n.tick / 4) + 1) +
         ' ' +
@@ -63,7 +71,10 @@ function RhythmGrid({ bar, position, running, grades }: RhythmProps) {
                 className={[index >= 0 ? 'attack' : '', grade, live ? 'sounding' : ''].join(' ')}
               >
                 <b>{text || beat + 1}</b>
-                <i>{grade === 'miss' ? <X /> : grade ? <Check /> : null}</i>
+                <i>
+                  {grade === 'miss' ? <X /> : grade ? <Check /> :
+                    hands && index >= 0 ? strokes[hands[index].stroke].mark : null}
+                </i>
               </span>
             )
           })}
@@ -78,6 +89,7 @@ export function LessonDialog({ studio: s }: { studio: Studio }) {
   const lesson = lessonFor(chapter, day)
   const index = section.first + study.bar
   const bar = chapter.bars[index]
+  const hands = useMemo(() => planFingers(bar.notes), [bar])
   const phrase = useMemo(() => barPhrase(chapter, index, 1), [chapter, index])
   const [step, setStep] = useState(s.overlay === 'rhythm' ? 1 : 0)
   const [order] = useState(() => {
@@ -297,7 +309,14 @@ export function LessonDialog({ studio: s }: { studio: Studio }) {
                 </select>
               </label>
             </div>
-            <RhythmGrid bar={bar} position={tick} running={!!play} grades={status?.grades} />
+            <RhythmGrid
+              bar={bar}
+              position={tick}
+              running={!!play}
+              grades={status?.grades}
+              hands={step === 0 ? hands : undefined}
+            />
+            {step === 0 && <p className="stroke-key">{strokeKey(hands)}</p>}
             <div className="rhythm-foot">
               <span>
                 {play

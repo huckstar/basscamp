@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
+import { FingerGuide, FingerReadout } from './FingerGuide'
+import { planFingers } from '../music/fingers'
 import {
   ArrowRight,
   AudioLines,
@@ -34,6 +36,7 @@ function Guide({ studio: s }: { studio: Studio }) {
   const { song } = s
   const [sel, setSel] = useState(0)
   const target = song.notes[sel]
+  const hands = useMemo(() => planFingers(song.notes), [song])
   return (
     <Dialog
       title={song.skill}
@@ -97,6 +100,7 @@ function Guide({ studio: s }: { studio: Studio }) {
           </strong>
           <span>Beat {beatLabel(target.tick, song.meter)}</span>
         </div>
+        <FingerReadout cue={hands[sel]} />
         <Fretboard target={target} notes={song.notes} play={(midi) => preview(midi)} />
       </section>
       <p className="micro-copy">
@@ -144,6 +148,8 @@ function HowTo({ studio: s }: { studio: Studio }) {
               Listen plays the short riff with bass and drums. For guitar and the rest of the band,
               choose Play along. Follow the red line from left to right. Each number is a fret. Zero
               means play the open string. Select the fretboard icon to watch each note on the neck.
+              Open the <button className="finger-link" onClick={() => s.open('fingers')}>Finger guide</button> under
+              the tab to see which fingers to use and practice the rhythm slowly.
             </p>
           </div>
         </div>
@@ -601,6 +607,8 @@ export function Dialogs({ studio: s }: { studio: Studio }) {
       return <EarCheck studio={s} />
     case 'guide':
       return <Guide studio={s} />
+    case 'fingers':
+      return <FingerGuide studio={s} />
     case 'read':
       return <HowTo studio={s} />
     case 'mix':
